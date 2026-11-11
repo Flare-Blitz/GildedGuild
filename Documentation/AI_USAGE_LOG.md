@@ -873,3 +873,17 @@ I will modify the data later, but I need to determine what directory I should pl
     Prompt: Remove the already tracked files that shouldn't be tracked from my git tracking
     AI Output: Removed the generated Unity project and solution files, plus tracked files under the Unity Library directory, from Git's index while preserving the local files on disk.
     My Modifications: Untracked generated Unity files without deleting their local copies.
+
+- Date: 2026-11-10
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: [[PLAN]] Design an object BoardEncoder, that takes all of the data from the current board state of the Unity Gilded Guild game, and encode the board state into an input tensor to be fed to a Barracude ONNX model. Base the encoding on ML_STATE_ENCODING, which outlines what each aspect of the board state represents in terms of the encoded tensor.
+    AI Output: Inspected ML_STATE_ENCODING and the existing Unity scripts, identified available bank, deck, and market data, documented missing noble/player/turn state, and proposed a 463-value Barracuda tensor with explicit extension points.
+    My Modifications: I clarified that the encoder should cover currently existing model data, document missing data, leave extension points, and return a Barracuda tensor. No repository files were modified.
+
+- Date: 2026-11-10
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: [[PLAN]] Completely ignore BoardStateEncoding.cs for this, I will replace it myself once we verify board encoder to work. Implement this code in BoardEncoder.cs. I want it to be a static object that can be shared between all of the machine learning models.
+    AI Output: Implemented BoardEncoder as a static, scene-agnostic encoder that returns a 463-value state or a (1, 463) Unity.InferenceEngine Tensor<float>. It encodes bank gems, deck counts, and all 12 market cards with normalization and validation, supports optional player-count, starting-position, and gold inputs, and leaves unavailable noble/player state as zero-filled extension space.
+    My Modifications: I explicitly excluded BoardStateEncoding.cs and requested a static shared BoardEncoder. The implementation was added to BoardEncoder.cs; I did not directly modify repository files.
