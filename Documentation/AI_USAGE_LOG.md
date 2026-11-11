@@ -852,3 +852,24 @@ I will modify the data later, but I need to determine what directory I should pl
     Prompt: I deleted some files necesary to use cypress, because I thought they were example files, can you look fo rthe errors I have and add the required files?
     AI Output: Diagnosed the missing Cypress commands module and restored the commands support file, along with component support and its HTML template. Verified lint, TypeScript, and the E2E test; component mode compiled but had no component specs to run.
     My Modifications: I verified the testing still worked
+
+- Date: 2026-11-10
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Should .meta files be apart of the git repo? I think they should be added to the .gitignore. Go through my git changes and see if there are any files whose changes shouldn't be tracked,
+    AI Output: Reviewed the Git changes and explained that Unity .meta files should remain tracked because they preserve asset GUIDs. Identified Unity Library build artifacts, generated project and solution files, and local editor settings as files that should generally not be tracked.
+    My Modifications: None.
+
+- Date: 2026-11-10
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: update the .gitignore with the reccomended changes.
+    AI Output: Updated the root .gitignore to ignore nested Unity-generated directories and local VS Code settings while leaving Unity asset .meta files trackable and removing the unrelated .fake entry.
+    My Modifications: Updated `.gitignore`.
+
+- Date: 2026-11-10
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Remove the already tracked files that shouldn't be tracked from my git tracking
+    AI Output: Removed the generated Unity project and solution files, plus tracked files under the Unity Library directory, from Git's index while preserving the local files on disk.
+    My Modifications: Untracked generated Unity files without deleting their local copies.
