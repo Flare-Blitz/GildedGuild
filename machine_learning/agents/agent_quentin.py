@@ -80,10 +80,10 @@ class Quentin(Agent):
 
         if result is not None:
             if result.name == "Quentin":
-                return 300, prev_board_value # Points for victory
+                return 150 * len(board.players) - (2 * board.turn_count), prev_board_value # Points for victory
             if result.name == "Nobody":
                 return 50, prev_board_value # Points for draw
-            return -150, prev_board_value # Points for defeat
+            return -150 + (1 * board.turn_count), prev_board_value # Points for defeat
 
         #Model is always in the first position
         player = board.players[0]
@@ -108,14 +108,14 @@ class Quentin(Agent):
                     player.cards["U"] +
                     player.cards["B"] +
                     player.cards["R"] +
-                    player.cards["G"]) * 6
+                    player.cards["G"]) * 5
 
         #Get 35 points For each score point the player has
         #Quentin needs points quickly, so greatly reward them
         points += (player.points * 35)
 
         # Return the net reward, with a slight punish to survival to incentivize aggressive play
-        return (points - prev_board_value) - 2, points
+        return (points - prev_board_value) - 10, points
 
     def evaluate_model(self):
         """Evaluate Quentin's performance,
@@ -176,6 +176,7 @@ if __name__ == "__main__":
 
     success = False
 
-    agent.train()
-    success = agent.evaluate_model()
-    print(f"Evaluation success: {success}")
+    while not success:
+        agent.train()
+        success = agent.evaluate_model()
+        print(f"Evaluation success: {success}")
