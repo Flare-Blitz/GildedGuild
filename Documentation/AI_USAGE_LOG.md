@@ -887,3 +887,17 @@ I will modify the data later, but I need to determine what directory I should pl
     Prompt: [[PLAN]] Completely ignore BoardStateEncoding.cs for this, I will replace it myself once we verify board encoder to work. Implement this code in BoardEncoder.cs. I want it to be a static object that can be shared between all of the machine learning models.
     AI Output: Implemented BoardEncoder as a static, scene-agnostic encoder that returns a 463-value state or a (1, 463) Unity.InferenceEngine Tensor<float>. It encodes bank gems, deck counts, and all 12 market cards with normalization and validation, supports optional player-count, starting-position, and gold inputs, and leaves unavailable noble/player state as zero-filled extension space.
     My Modifications: I explicitly excluded BoardStateEncoding.cs and requested a static shared BoardEncoder. The implementation was added to BoardEncoder.cs; I did not directly modify repository files.
+
+- Date: 2026-11-24
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Refactor model_evaluation to, instead of taking timmy_model as the only opponent, cycle between different combinations of the 5 bots
+    AI Output: Refactored model_evaluation to generate combinations of the four non-evaluated model bots for 2-, 3-, and 4-player games, cycle through those combinations in evaluate_model, and update result keys and plots from Timmy-only opponents to model combinations. Added focused tests for combination construction and cycling.
+    My Modifications: Updated machine_learning/agents/model_evaluation/model_evaluation.py and machine_learning/tests/agent_test.py. No additional code modifications were required after the initial implementation.
+
+- Date: 2026-11-24
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Can you add additonal graphing for average turn count vs random bots and aaverage final points vs random bots?
+    AI Output: Added grouped average-turn-count and average-final-turn-points charts for all models against 1, 2, and 3 random bots. Extended the chart methods with configurable titles and filenames, and added a test covering the generated random-bot chart calls.
+    My Modifications: Updated machine_learning/agents/model_evaluation/model_evaluation.py and machine_learning/tests/agent_test.py. Verified the focused model-evaluation tests with pytest.
