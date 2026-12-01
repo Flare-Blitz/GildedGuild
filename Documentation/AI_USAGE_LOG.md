@@ -901,3 +901,16 @@ I will modify the data later, but I need to determine what directory I should pl
     Prompt: Can you add additonal graphing for average turn count vs random bots and aaverage final points vs random bots?
     AI Output: Added grouped average-turn-count and average-final-turn-points charts for all models against 1, 2, and 3 random bots. Extended the chart methods with configurable titles and filenames, and added a test covering the generated random-bot chart calls.
     My Modifications: Updated machine_learning/agents/model_evaluation/model_evaluation.py and machine_learning/tests/agent_test.py. Verified the focused model-evaluation tests with pytest.
+- Date: 2026-11-05
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update the README with any additional requirements, then update the architecture overview to reflect the updated frontend, database creation in the backend, and machine-learning folder structure. Do not change the Gilded_Guild_Alpha section.
+    AI Output: Updated the README requirements using the checked-in project configuration, then revised the frontend, database backend, and machine-learning architecture descriptions based on the current source and folder structure. Left the Gilded_Guild_Alpha section unchanged.
+    My Modifications: I simplified some of the README changes, added more detail to the Machine Learning section, and added a Documentation section.
+
+---
+
+## Audit Certification
+I certify as Team Lead that all entries above accurately represent AI usage within this project phase, all prompts have been recorded, and all code has been validated by human review and automated testing.
+
+**Team Lead Signature:** *Jackson Keeler* — **Date:** November 5, 2026
