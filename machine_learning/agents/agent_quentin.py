@@ -80,7 +80,8 @@ class Quentin(Agent):
 
         if result is not None:
             if result.name == "Quentin":
-                return 150 * len(board.players) - (2 * board.turn_count), prev_board_value # Points for victory
+                # Points for victory
+                return 150 * len(board.players) - (2 * board.turn_count), prev_board_value
             if result.name == "Nobody":
                 return 50, prev_board_value # Points for draw
             return -150 + (1 * board.turn_count), prev_board_value # Points for defeat
