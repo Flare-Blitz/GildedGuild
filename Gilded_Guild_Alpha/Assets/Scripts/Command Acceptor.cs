@@ -5,7 +5,7 @@ public class CommandAcceptor : MonoBehaviour
     [SerializeField] private GemCounterManager gemCounterManger;
     // [SerializeField] private buyingScriptManager BuyingManager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void CommandAccept(string choice) {
+    public void CommandAccept(string choice) {
         if (choice.StartsWith('W') ||
             choice.StartsWith('U') ||
             choice.StartsWith('R') ||
