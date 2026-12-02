@@ -104,6 +104,21 @@ class Tile:
     points: int
     cost: Cost
 
+    def __post_init__(self):
+        if not isinstance(self.points, int) or isinstance(self.points, bool):
+            raise TypeError("Tile points must be an integer")
+        if self.points < 0:
+            raise ValueError("Tile points cannot be negative")
+        if not isinstance(self.cost, Cost):
+            raise TypeError("Tile cost must be a Cost")
+
+        for color in ("white", "blue", "black", "red", "green"):
+            value = getattr(self.cost, color)
+            if not isinstance(value, int) or isinstance(value, bool):
+                raise TypeError(f"Tile {color} cost must be an integer")
+            if value < 0:
+                raise ValueError(f"Tile {color} cost cannot be negative")
+
     def render(self):
         """Returns a list of strings representing the tile."""
         pts = str(self.points)
@@ -147,11 +162,11 @@ class Tile:
 class TileDeck: # pylint: disable=too-few-public-methods
     """Represents the collection of noble tiles in the game."""
 
-    def __init__(self, cards):
+    def __init__(self, tile_count):
         self.tiles = []
         with open('machine_learning/game_files/tiles.json', 'r', encoding="utf-8") as file:
             data = json.load(file)
-            for _ in range(cards):
+            for _ in range(tile_count):
                 tile_data = data.pop(random.randint(0, len(data) - 1))
                 # Mapping logic if tiles.json uses uppercase keys
                 normalized = {k.lower(): v for k, v in tile_data.items()}
