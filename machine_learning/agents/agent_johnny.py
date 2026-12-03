@@ -83,7 +83,9 @@ class Johnny(Agent):
         if result is not None:
             if result.name == "Johnny":
                 #Return number of points earned THIS TURN times 15 squared
-                return (player.points_this_turn * 15) ** 2, prev_board_value # Points for victory
+                if player.points_this_turn < 3:
+                    return player.points_this_turn * 10, prev_board_value # Points for victory
+                return (player.points_this_turn * 10) ** 2, prev_board_value # Points for victory
             if result.name == "Nobody":
                 return -5, prev_board_value # Points for draw
             return -75, prev_board_value # Points for defeat
