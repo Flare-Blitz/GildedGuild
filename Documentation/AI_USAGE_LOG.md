@@ -914,3 +914,58 @@ I will modify the data later, but I need to determine what directory I should pl
 I certify as Team Lead that all entries above accurately represent AI usage within this project phase, all prompts have been recorded, and all code has been validated by human review and automated testing.
 
 **Team Lead Signature:** *Jackson Keeler* — **Date:** November 5, 2026
+
+- Date: 2026-12-01
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: I want to generate comprehensive tests for components.py. What test cases are needed to go through every mclass in the model?
+    AI Output: Analyzed components.py, game.py, the existing component tests, and their fixtures; compared current coverage against each model class and its behavior. Provided a class-by-class set of recommended test cases, edge conditions, and fixture considerations. This was a test-planning response, so no tests were run.
+    My Modifications: I asked AI to inspect the model classes and existing test coverage and provide a class-by-class test plan to guide which cases to add. No code was changed for this planning request.
+
+- Date: 2026-12-01
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Create test cases for cost, card and deck. Make sure cost has appropriate empyty default values.
+
+Card should be tested with creation, checking it has default values, and rendering will all values or no values to ensure both work.
+
+Deck should test initialization for each of the 3 levels, ensuring that they have the correct number of cards in the deck, and that all are of the same, selected level. Make a function to ensure that replace_card works with a full deck, and with an empty deck. Ensure the field is initialized with 4 cards, and only has 3 if the deck runs out
+    AI Output: Inspected Cost and Card constructors/rendering plus Deck's JSON loading, initialization, and replacement logic; verified the card data contains 40, 30, and 20 cards across levels 1, 2, and 3. Added tests for defaults, explicit values, populated/empty rendering, each deck level, and replacement with available or exhausted cards. Ran the component test module and verified all 24 tests passed.
+    My Modifications: I specified the Cost, Card, and Deck behaviors that needed tests, including defaults, rendering, level-specific card counts, and replacement after deck exhaustion. AI analyzed the implementation, added those tests, and ran them, reporting 24 passed; no production-code changes were requested.
+
+- Date: 2026-12-01
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Generate test cases for Tile and TileDeck. tile should throw an error if pushed with improper values, and the render function should be verified to work
+
+TileDeck should be tested that on initialization i thas the same number of tiles inputted, tested for 3, 4, and 5 tiles. Rendering should render the correct number of tiles, or no tiles if there are no tiles left.
+    AI Output: Inspected Tile and TileDeck constructors and render methods, then clarified the intended invalid-value contract before implementation. Added Tile validation (TypeError for invalid types and ValueError for negatives) and tests for invalid values, populated/empty rendering, TileDeck counts of 3, 4, and 5, and empty-deck rendering. Ran the component test module and verified all 55 tests passed.
+    My Modifications: I specified Tile/TileDeck coverage and clarified that invalid points or gem requirements should raise ValueError, while invalid types or a non-Cost value should raise TypeError. AI analyzed the constructors/renderers, added the validation and tests, then ran them and reported 55 passed.
+
+- Date: 2026-12-01
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add test cases for gem pile, check initialization for each player count, and return values, as well as rendering the board
+    AI Output: Reviewed GemPile's player-count mapping and string formatter, and traced Board.display's rendered sections and player-hand visibility. Added tests for each supported player count, current string output, and captured board output. Ran the component test module and verified all 60 tests passed.
+    My Modifications: I directed AI to cover GemPile initialization for each supported player count, its returned string, and Board rendering. AI analyzed those implementations, added the requested tests, and ran them, reporting 60 passed; no production-code changes were requested.
+
+- Date: 2026-12-01
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Fix the failed tests in agent_test. THe evaluate board expected points should be updated after my added code.
+    AI Output: Ran agent_test.py, examined the failing assertions, and compared Johnny's and Quentin's evaluate_board implementations with the test fixtures. Updated the expected scores and supplied the player count and turn_count required by Quentin's logic. Reran agent_test.py and verified all 17 tests passed.
+    My Modifications: I had updated the agent evaluation code and asked AI to analyze the changed scoring behavior, update only the affected expectations/fixture, and run the agent tests. AI traced the formulas and fixture requirements, then reported 17 tests passed.
+
+- Date: 2026-12-01
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add tests for Player. Test initialization for random bot, human, and ML Model. Make sure that when the ML model doesn't exist, an error is thrown. Make sure that after initialization, all the values are set to the default. Check that the reset function returns the model to the same values as with initialization, Render hand should work for both being the current player and not, with both working with 0, 1, 2, or 3 cards.
+    AI Output: Inspected Player initialization/reset/render_hand and traced model loading to QNetworkPolicy.from_file. Added tests for human, random-bot, and policy-backed initialization, default state, reset, the missing-model FileNotFoundError, and both hand-render modes with 0–3 cards. Ran the component test module and verified all 75 tests passed.
+    My Modifications: I specified coverage for human, random-bot, and ML-backed players, default/reset state, missing-model errors, and current/non-current hand rendering with 0–3 cards. AI analyzed Player and the model loader, added tests for those cases, and reported 75 passed.
+
+- Date: 2026-12-01
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add tests to all the board actions that test for invalid actions.
+    AI Output: Compared Board action validation branches with existing component tests to identify uncovered failure paths. Added test cases for invalid purchase/reservation bounds, empty board slots and decks, and unaffordable board/hand cards; assertions verify failures preserve player and board state. Ran the component test module and verified all 91 tests passed.
+    My Modifications: I requested invalid-action tests across Board actions and asked AI to compare existing validation branches with current coverage, preserve state on failures, and run the component suite. AI added the cases and reported 91 passed. Separately, I changed machine_learning/main.py to run a single game with Jackson as a human player, added the Vercel dependency to frontend/package.json and its lockfile, and added a missing-function-docstring pylint suppression to machine_learning/tests/game_test.py.

@@ -314,7 +314,7 @@ class Game:
 
         if len(move.colors) == 3:
             valid_colors = all(color in {'W', 'U', 'B', 'R', 'G'}
-                               for color in move.colors)
+                for color in move.colors)
             if len(set(move.colors)) == 3 and valid_colors:
                 return self.board.take_3_gems(*move.colors)
             return False, "When taking 3 gems, they must all be different"
