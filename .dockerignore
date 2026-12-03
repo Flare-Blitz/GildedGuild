@@ -1,0 +1,18 @@
+.git
+.venv
+.pytest_cache
+.vscode
+.DS_Store
+Gilded_Guild_Alpha/
+machine_learning/
+Database Backend/
+Documentation/
+**/node_modules/
+**/.next/
+**/.vercel/
+**/__pycache__/
+**/*.py[cod]
+**/build/
+**/.env
+**/.env.*
+!**/.env.example
