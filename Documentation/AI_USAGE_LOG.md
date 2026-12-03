@@ -969,3 +969,171 @@ TileDeck should be tested that on initialization i thas the same number of tiles
     Prompt: Add tests to all the board actions that test for invalid actions.
     AI Output: Compared Board action validation branches with existing component tests to identify uncovered failure paths. Added test cases for invalid purchase/reservation bounds, empty board slots and decks, and unaffordable board/hand cards; assertions verify failures preserve player and board state. Ran the component test module and verified all 91 tests passed.
     My Modifications: I requested invalid-action tests across Board actions and asked AI to compare existing validation branches with current coverage, preserve state on failures, and run the component suite. AI added the cases and reported 91 passed. Separately, I changed machine_learning/main.py to run a single game with Jackson as a human player, added the Vercel dependency to frontend/package.json and its lockfile, and added a missing-function-docstring pylint suppression to machine_learning/tests/game_test.py.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: I want to create an updated version of my python game in PyGame, using my existing gymnasium to handle the backend. Design a pygame file that creates a custom display board function, and allows the user to play the game by clicking on components in PyGame.
+    AI Output: Reviewed the existing game engine and built a Pygame front end that renders a custom board and lets a human select and submit game actions by clicking on the interface.
+    My Modifications: I followed up with iterative layout and interaction requests recorded below.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Failed to build installable wheels for some pyproject.toml based projects
+    AI Output: Diagnosed the Pygame source-build failure as a missing SDL development header on Python 3.14/macOS and recommended pygame-ce, which imports as pygame and provides compatible wheels.
+    My Modifications: Followed the advice, and fixed the import to get pygame-ce
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update python_requirements.txt
+    AI Output: Added pygame-ce to the machine-learning Python requirements so the Pygame interface can be installed without building the original pygame package from source.
+    My Modifications: Verified the update after adding pygame-ce
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: There should be a submit move button. The clicked buttons should be displayed, and the submit move button should be clickable when there is enough info to perform the action. There should be separate reserve card and buy card buttons.
+    AI Output: Added distinct Take Gems, Buy Card, Reserve Card, Clear, and Submit Move controls. Selections are displayed, and Submit Move is enabled only when the selection matches a legal move.
+    My Modifications: viewed the formatting, that it was maintaining the original game logic, and had good ui
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Make the game height smaller, similar to the ratio of a widescreen phone
+    AI Output: Changed the Pygame window to a 1200-by-675 widescreen layout and adjusted the board arrangement to fit.
+    My Modifications: No separate manual code changes were identified.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: The calculation to get all legal moves shoud happen when the person's turn starts, instead of recalculating the list every time the board is rerendered
+    AI Output: Cached legal-action indices at the start of the human turn and invalidated the cache after a successful move, rather than recalculating it on every redraw.
+    My Modifications: Verified that the fix worked, and that the code was more effective.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Shouldn't these files be moved into one class, to more easily share variables, such as legal actions?
+    AI Output: Explained that a Pygame controller class can own shared UI and game state, including the legal-action cache, while a small selection-state object can still group transient input.
+    My Modifications: I clarified the intended architecture in the next request.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Combine the code for pygame_game into a single Pygame class. This class should share global variables, like the current game state and all legal actions, instead of passing it as a variable
+    AI Output: Consolidated the Pygame game interface and shared state into the PygameGame class, including the game instance, current selection, and cached legal actions. MoveSelection remains a dataclass for pending input state.
+    My Modifications: Verified that the code now uses global variables, rather than passing references to related functions.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: There is currently a bug where all_legal_actions expects the gems to be taken in a certain order, but that isn't. a requirement for a human. Its a good rule for a bot, but for this game it doesn't work. Can you update the list of colors selected to always be in WUBRG order, so that the it matches up with all_legal_actions?
+    AI Output: Sorted selected gem colors into WUBRG order before constructing/comparing the action and added a regression test for arbitrary click order.
+    My Modifications: verified the sorting algorithm's effectiveness
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add a section to the display to display the cards in the user's current hand, and allow then to buy the card with the buy card button, but not reserve it with the reserve card button.
+    AI Output: Added a current-hand card display. Buy Card can target reserved cards in hand, while Reserve Card remains limited to cards on the board.
+    My Modifications: Verified the ui change.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update the display to display all nobles
+    AI Output: Added a Pygame display for every noble, including its points and gem requirements.
+    My Modifications: Verified the ui change.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add a display to show all the counts of all cards the user has purchased, as well as all gems the opponents have and all cards the opponents have. Create a section specifically for the opponent stats, and have enough room to support 3 opponents
+    AI Output: Added the user's purchased-card counts and opponent panels showing gems and purchased cards, with space for three opponents.
+    My Modifications: Verified the ui change. Updated the player count to have 4 players to verify the change.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update the opponent information to show 2 more things: the levels of each card in their hand, and the last action they took
+    AI Output: Extended opponent summaries with reserved-hand card levels and each opponent's most recent action. Added last-action tracking to Player and successful action processing.
+    My Modifications: Verified the update to components was neccesary, and that the code was properly fetching the data.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Replace every instance of a color letter, like white, red, green, etc., with a colored shape. Every shape should be different for color blind people. The number should go inside of the shape to conserve on space. Make white a star, blue a diamond, black a circle, red a square, and green a triangle
+    AI Output: Replaced gem color letters with distinct geometric tokens (white star, blue diamond, black circle, red square, and green triangle), placed counts inside tokens, and used a hexagon for gold.
+    My Modifications: Changed the star design to be wider, and verified the numbers were still visible.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Make the icons on the cards and nobles bigger
+    AI Output: Enlarged the gem icons used on cards and nobles.
+    My Modifications: No separate manual code changes were identified.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Move the user stat info to the top-right of the game board, and move the player hand down. Move the opponent stats to the left column, and create a box shape to put all the opponent stats in, for clarity. Make the cards smaller in terms of the y axis, and put the nobles in the top row above them, horizontally
+    AI Output: Reorganized the 1200-by-675 board with player stats at the upper-right, nobles horizontally above shorter cards, the player's hand below the board, and opponents in a bordered left column.
+    My Modifications: Verified the layout changes, and that the updated layout was better. Made a few tweaks to the ui to keep things properly separated.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Make the text bigger on the opponent info, icons, and player info and icons
+    AI Output: Increased the text size and gem/card token sizes in the player and opponent information, with spacing adjustments to keep the content within the panels.
+    My Modifications: Verified the more legible text.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Move the move selected text to the right side, above the submit move button and to the left of the gem bank. You will probably have to move it to be 2 lines
+    AI Output: Asked for clarification because the relative placement was ambiguous.
+    My Modifications: I clarified the intended position in my next message.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Apologies, I meant to the right of the gem bank
+    AI Output: Moved the selected-move summary to the space right of the gem bank and above Submit Move, using two lines for details and selected gem icons.
+    My Modifications: No separate manual code changes were identified.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Move the text in the icons down a few pixels
+    AI Output: Shifted the numeric labels inside color tokens down by two pixels without moving the token shapes.
+    My Modifications: No separate manual code changes were identified.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Edit the green triangle icon to be upside down, with a flat side on top
+    AI Output: Reversed the triangle vertices so the green token has a flat upper edge and a downward-facing point.
+    My Modifications: No separate manual code changes were identified.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add a mode where if all of the models are bots, and not human players, they each spend 0.1 seconds on their actions, and their actions update the hud. This is purely visual to demonstate the models playing each other. You can make it a special alternate function being run.
+    AI Output: Added an alternate all-bot demo function. It runs one bot turn at a time, redraws the HUD after each action, waits 100 milliseconds between displayed actions, and leaves the regular human-play loop available.
+    My Modifications: No separate manual code changes were identified.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Modify the opponents section to take up the entire left column, so it can display the stats of all 4 players
+    AI Output: Expanded the left panel to the full column height and changed it to list all four players, including gems, cards, hand levels, and last action.
+    My Modifications: No separate manual code changes were identified.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: In run_bot_demo, instead of only running one game, run games until I close the program. Under the player stats on the right, display the winrates of each of the 4 players
+    AI Output: Changed the bot demo to restart after a win or a no-legal-moves tie until the window closes. Added cumulative win rates for all four players beneath the right-side player stats, counting tied games in the denominator.
+    My Modifications: Modified the delay, and verified the results being shown.
