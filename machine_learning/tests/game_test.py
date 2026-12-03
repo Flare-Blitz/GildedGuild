@@ -733,6 +733,17 @@ def test_process_action_rejects_unknown_action_type(game):
     assert game.process_action(action) == (False, "Unknown action type")
 
 
+def test_process_action_stores_last_successful_action(game):
+    player = game.board.players[game.board.turn_player]
+    action = Action(ActionType.TAKE_GEMS, colors=("W", "U", "B"))
+    invalid_action = Action(ActionType.TAKE_GEMS, colors=("W", "W", "B"))
+
+    assert game.process_action(action) == (True, "")
+    assert player.last_action == action
+    assert game.process_action(invalid_action)[0] is False
+    assert player.last_action == action
+
+
 # Single Turn
 
 def test_take_turn_resets_points_processes_action_and_advances(

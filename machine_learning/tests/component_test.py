@@ -8,6 +8,8 @@ import pytest
 
 from machine_learning.agents.ml_policy import QNetworkPolicy
 from machine_learning.game_files.components import (
+    Action,
+    ActionType,
     Card,
     Cost,
     Deck,
@@ -291,6 +293,7 @@ def _assert_player_game_state_is_default(player):
     assert player.hand == []
     assert player.points == 0
     assert player.tiles == []
+    assert player.last_action is None
     assert player.gems == {
         "W": 0,
         "U": 0,
@@ -355,6 +358,7 @@ def test_player_reset_restores_default_game_state(name, is_human, has_policy):
     player.tiles.append(Tile(points=3, cost=Cost()))
     player.gems.update({"W": 1, "Au": 2})
     player.cards["B"] = 1
+    player.last_action = Action(ActionType.TAKE_GEMS, colors=("W", "W"))
     player.points_this_turn = 3
 
     player.reset()

@@ -303,7 +303,10 @@ class Game:
         handler = handlers.get(move.action_type)
         if handler is None:
             return False, "Unknown action type"
-        return handler(move)
+        success, message = handler(move)
+        if success:
+            self.board.players[self.board.turn_player].last_action = move
+        return success, message
 
     def _process_take_gems(self, move: Action):
         """Validate and execute a gem-taking action."""

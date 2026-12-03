@@ -245,6 +245,7 @@ class Player:
         self.hand = []
         self.points = 0
         self.tiles = []
+        self.last_action: Optional[Action] = None
 
         self.gems = {
             "W" : 0,
@@ -271,6 +272,7 @@ class Player:
         self.hand = []
         self.points = 0
         self.tiles = []
+        self.last_action = None
 
         self.gems = {
             "W" : 0,
