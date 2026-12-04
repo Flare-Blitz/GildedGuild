@@ -39,8 +39,8 @@ The frontend uses Next.js, React, and React DOM. Its development tools include T
 
 ### Open the Frontend and MySQL Database
 
-The frontend runs in Next.js and connects to a MySQL database through a
-server-side API route. Docker Compose starts both services.
+The frontend runs in Next.js and connects to MySQL through server actions used
+for login and registration. Docker Compose starts both services.
 
 #### Environment Setup
 
@@ -64,11 +64,16 @@ DB_USER=root
 DB_PASSWORD=your_mysql_password
 DB_NAME=GildedGuildDatabase
 DB_PORT=3306
+DB_SSL=false
 SESSION_SECRET=your_example_secret
 ```
 
 The two password values must match. Do not commit either `.env` or
 `frontend/.env.local`.
+
+For a cloud database that requires TLS, such as TiDB Cloud Serverless, set
+`DB_SSL=true` in the deployment environment. Leave it `false` for the local
+Docker MySQL service.
 
 #### SQL Database Initialization
 
@@ -79,15 +84,14 @@ so it runs automatically when the MySQL volume is created for the first time.
 
 #### Frontend and Database Connection
 
-The Next.js route in `frontend/app/mysql/users/route.ts` uses `mysql2` and the
-database values from `frontend/.env.local`. The connection flow is:
-
+Login and registration use Next.js server actions that connect to MySQL with
+the values from `frontend/.env.local`. The connection flow is:
 ```text
-Browser -> Next.js page -> /mysql/users -> mysql2 -> MySQL container
+Browser form -> Next.js server action -> mysql2 -> MySQL container
 ```
 
-The browser does not connect directly to MySQL. The server-side route queries
-the database and returns user records as JSON.
+The browser does not connect directly to MySQL; database credentials and queries
+remain on the server.
 
 #### Run the Updated Frontend
 
@@ -143,7 +147,7 @@ The frontend is an App Router Next.js application built with TypeScript and Reac
 
 - `frontend/app/` contains the home, login, registration, and game pages, as well as server actions, session utilities, and data-access helpers.
 - Login, registration, guest access, and logout are handled by server actions. `iron-session` manages sessions, and `bcryptjs` hashes and verifies passwords.
-- `frontend/app/mysql/users/route.ts` provides a server-side MySQL route using `mysql2`; database credentials are read from the frontend environment.
+- Login and registration server actions use `mysql2` to access MySQL; database credentials are read from the frontend environment.
 - The game page embeds the WebGL build in `frontend/public/WebGL Build/` and uses `react-unity-webgl` to pass player information to Unity.
 - The UI uses Chakra UI and Emotion, with theme and icon support from `next-themes` and `react-icons`.
 - Docker Compose runs the frontend in the Node.js 24 container. The frontend package manifest and lockfile define its runtime and development dependencies.
