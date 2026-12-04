@@ -973,6 +973,9 @@ I will modify the data later, but I need to determine what directory I should pl
     Prompt: Generate a UI mockup for the login page, using Chakra UI. It should include a tag for the game "Play a game against reinforcement learning bots" use the GuilgedGuildLogo.png as the UI design. The UI should be filled with regal colors, like gold, as well as the tan representing old paper for inputs
     AI Output: Created a regal login-page mockup with the Gilded Guild logo, the requested reinforcement-learning-bots tag, gold accents, parchment-colored inputs, and the existing login, guest-login, and registration actions.
     My Modifications: The frontend UI updates were later committed together in commit b1695d7.
+    Prompt: Actually, use TiDB, give me the plan for using that to store my mysql database
+    AI Output: Replaced the Aiven plan with TiDB Cloud guidance, covering MySQL-compatible cluster setup, schema/data import, TLS requirements, Vercel settings, and testing.
+    My Modifications: Added all of the environement variables to the application.
 
 - Date: 2026-12-03
     Prompter: Jackson Keeler
@@ -1008,8 +1011,89 @@ I will modify the data later, but I need to determine what directory I should pl
     Prompt: Create the ui for the dashboard page, give it a similar color theme but keep it simple, make it all able to fit on a horizontal or vertical mobile screen.
     AI Output: Replaced the home route with a compact guild dashboard using the existing gold-and-dark theme, logo, welcome message, game launch card, and logout action. Added responsive portrait and short-landscape layouts and verified both mobile viewport sizes.
     My Modifications: The dashboard page and responsive styles were committed in b1695d7.
+    Prompt: Do I also need to specify MYSQL_ROOT_PASSWORD?
+    AI Output: Explained that MYSQL_ROOT_PASSWORD is for the local Docker MySQL container, while the deployed app should use the TiDB account password in DB_PASSWORD.
+    My Modifications: No code changes were made.
 
-**Team Lead Signature:** *Jackson Keeler* — **Date:** November 5, 2026
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: If I update main, will it be automatically updated on the live application?
+    AI Output: Explained that pushes to main deploy automatically only when the Vercel project is linked to the repository and main is configured as the production branch; noted environment-variable and database-migration exceptions.
+    My Modifications: No code changes were made.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: [Redacted deployment URL]/login 500 (Internal Server Error); [redacted script ID].js:1 Uncaught Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings. Do these errors indivcate improper database setup?
+    AI Output: Explained that React #441 indicates a Server Component render failure and the 500 alone does not establish a database cause. Noted that the login page render does not itself query the database and recommended checking Vercel runtime logs.
+    My Modifications: No code changes were made.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Error: Connections using insecure transport are prohibited. See https://docs.pingcap.com/tidbcloud/secure-connections-to-serverless-tier-clusters. [Deployment-specific stack paths and digest omitted.] {code: "ER_UNKNOWN_ERROR", errno: 1105, sqlState: "HY000", sqlMessage: "Connections using insecure transport are prohibited."}
+    AI Output: Identified that the app was reaching TiDB without TLS and recommended enabling TLS in both MySQL connection pools.
+    My Modifications: No code changes were made in response to this diagnostic explanation.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update my database to include TLS
+    AI Output: Added conditional TLS configuration to both MySQL pools using DB_SSL, added DB_SSL=false to the frontend environment template, documented enabling DB_SSL=true for cloud databases in README.md, and verified the frontend build and lint.
+    My Modifications: Verified the contents, updated the readme, and set up the application with the updatated env variable
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Error: Reading source code for parsing failed
+    An unexpected error happened while trying to read the source code to parse: reading file "/app/app/layout.tsx"
+
+    Why is the login page tying to read app/app/layout.tsx?
+    AI Output: Explained that Next.js parses the root App Router layout for every route, including login, and that Docker maps the frontend project to /app, making the host frontend/app/layout.tsx appear as /app/app/layout.tsx. Clarified that the message indicates a read/parse failure, not that the login page explicitly imports the layout.
+    My Modifications: No code changes were made for this explanation.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Generate a UI mockup for the login page, using Chakra UI. It should include a tag for the game "Play a game against reinforcement learning bots" use the GuilgedGuildLogo.png as the UI design. The UI should be filled with regal colors, like gold, as well as the tan representing old paper for inputs
+    AI Output: Created a regal login-page mockup with the Gilded Guild logo, the requested reinforcement-learning-bots tag, gold accents, parchment-colored inputs, and the existing login, guest-login, and registration actions.
+    My Modifications: The frontend UI updates were later committed together in commit b1695d7.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Save this UI style to a css file, and reuse components to also update the register page.
+    AI Output: Extracted the shared authentication layout, fields, buttons, and footer into reusable components and a CSS module, then applied the same theme to registration while retaining its validation and submission flow.
+    My Modifications: The shared authentication UI and registration changes were committed in b1695d7.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: How can I update the register page to not reset the inputs if there is an invalid value?
+    AI Output: Explained that uncontrolled inputs reset after a completed Server Action and recommended controlled inputs whose values are held in client-side useState, while keeping passwords out of the action's returned state.
+    My Modifications: No code changes were made in response to this guidance-only prompt.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Implement the update, and use a use state to track the variables
+    AI Output: Added controlled username, email, and password inputs to registration using useState and extended the shared AuthField component to pass value and onChange props. Verified that values remain after server-side validation errors.
+    My Modifications: The registration state and shared-field changes were committed in b1695d7.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Also update the login page to not reset the values
+    AI Output: Added controlled login fields using useState and useActionState. Invalid credentials now return an inline error instead of redirecting and remounting the form; successful login still redirects. Verified that the entered values persist after an invalid login.
+    My Modifications: The login form and action updates were committed in b1695d7.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Create the ui for the dashboard page, give it a similar color theme but keep it simple, make it all able to fit on a horizontal or vertical mobile screen.
+    AI Output: Replaced the home route with a compact guild dashboard using the existing gold-and-dark theme, logo, welcome message, game launch card, and logout action. Added responsive portrait and short-landscape layouts and verified both mobile viewport sizes.
+    My Modifications: The dashboard page and responsive styles were committed in b1695d7.
 
 - Date: 2026-12-01
     Prompter: Jackson Keeler
@@ -1233,6 +1317,12 @@ TileDeck should be tested that on initialization i thas the same number of tiles
     Prompt: In run_bot_demo, instead of only running one game, run games until I close the program. Under the player stats on the right, display the winrates of each of the 4 players
     AI Output: Changed the bot demo to restart after a win or a no-legal-moves tie until the window closes. Added cumulative win rates for all four players beneath the right-side player stats, counting tied games in the denominator.
     My Modifications: Modified the delay, and verified the results being shown.
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Why did you create an agents.md file?
+    AI Output: Clarified that frontend/AGENTS.md was generated by Next.js during the assistant-run next dev browser checks, not added as part of the dashboard implementation, and acknowledged that this incidental untracked file should have been called out.
+    My Modifications: No code changes were made to frontend/AGENTS.md.
 
 - Date: 2026-12-03
     Prompter: Jackson Keeler
@@ -1249,6 +1339,13 @@ TileDeck should be tested that on initialization i thas the same number of tiles
     Prompt: You should be able to select a bot multiple times
     AI Output: Changed bot selection to allow multiple copies of the same bot, with per-bot quantity controls and distinct numbered player names.
     My Modifications: No separate manual code changes identified.
+  
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Generate test cases for logging in in jest and registering, making sure that the passwords are being.
+    AI Output: Added Jest setup and four auth-action tests covering bcrypt password hashing during registration, invalid registration passwords, successful login with a matching stored hash, and rejection of an incorrect password.
+    My Modifications: Added Jest dependencies and configuration in commit 5aad26b, then committed the auth tests and lockfile changes in 7713152.
 
 - Date: 2026-12-03
     Prompter: Jackson Keeler
@@ -1256,6 +1353,13 @@ TileDeck should be tested that on initialization i thas the same number of tiles
     Prompt: Update the game to include the BOT_DESCRIPTIONS
     AI Output: Displayed each bot's BOT_DESCRIPTIONS entry in the lobby's Description column.
     My Modifications: Added descriptions for each bot and adjusted the Description column position and font size.
+  
+ - Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: How can I check if the tests are successful myself?
+    AI Output: Provided the command to run the auth Jest tests locally and explained that passing test counts and a zero exit code indicate success.
+    My Modifications: No code changes were made for this guidance request.
 
 - Date: 2026-12-03
     Prompter: Jackson Keeler
@@ -1352,3 +1456,29 @@ TileDeck should be tested that on initialization i thas the same number of tiles
     Prompt: Add jest to the Ci/Cd pipeline
     AI Output: Added a Jest test step to the frontend GitHub Actions job after ESLint and before Cypress, then verified that all four tests pass locally.
     My Modifications: Committed the CI workflow update in 1d87de0.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update the readme to talk about the web application. How the mysql database is hosted in TiDB and the frontend is hosted in Vercel. Also, add the result graphs from the model evaluations to the machine learning section. Make them small so you can have all 6 on one page, don't include the vs Timmy graphs
+    AI Output: Updated the README with the production Vercel and TiDB hosting arrangement and added six compact model evaluation graphs, excluding all Timmy comparison graphs.
+    My Modifications: The README introduction was subsequently revised to describe the game and its bots.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update DeveloperGuide to include all info required to run the many applications, from running th egmae in unity, to running the frontend, to updating the local database, and how if the database is updated you will have to go in and update the TiDB database
+    AI Output: Replaced the Developer Guide with setup instructions for Unity, the frontend and local MySQL, optional direct Node.js development, local database migrations and reset warnings, manual production TiDB updates, and Python game and machine-learning tools.
+    My Modifications: No separate manual changes were identified.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add talking about using IronSession and BCrypt to the readme, under the frontend and backend.
+    AI Output: Expanded the README's frontend and database architecture sections to describe Iron Session cookie contents and settings, bcrypt password hashing and verification, and the incompatibility between the SQL seed hashes and bcrypt login verification.
+    My Modifications: No separate manual changes were identified.
+
+---
+
+## Audit Certification
+I certify as Team Lead that all entries above accurately represent AI usage within this project phase, all prompts have been recorded, and all code has been validated by human review and automated testing.

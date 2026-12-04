@@ -1,5 +1,23 @@
 # GildedGuild
-This is a repository housing the code for the GildedGuild Senior Design Project. When completed, it will allow users to run a react application that allows them to play a game programmed in unity against machine learning bots trained in a python gymnasium.
+This is a repository housing the code for the GildedGuild Senior Design Project. This is a web application that allows users to play a game inspired by Spledor, digitally. It also features playing against bots trained through reinforcement learning.
+
+Many games are often reliant on online opponents to provide someone with a good challenge, but someone is not always able to commit to playing against a random person and have to play against bots. The problem with bots is that many are poorly made and aren't very enjoyable to play against. Even when the bots are high quality, the only difference between the bots is how good they are at the game, which isn't very enjoyable.
+
+Gilded Guild has trained 5 bots using PyTorch Reinforcement learning, in order to create bots that would be fun to play against. They all have a different object, like Quentin, who takes risky plays to win quickly, or Johnny, who tries to tries to set up a big combo victory.
+
+## Web Application
+- View the completed site here: https://gilded-guild.vercel.app/login
+
+The production frontend is hosted on Vercel, and its MySQL-compatible
+production database is hosted in TiDB Cloud Serverless. The Next.js server
+connects to TiDB using deployment environment variables; database credentials
+and queries are kept server-side. Local development uses the Docker Compose
+MySQL service described below.
+
+## Play Game against Machine Bots
+
+Until the Unity game is complete, if you want to play against bots, you will have
+to do it through the PyGame application. See the Run the Pygame test client section.
 
 ## Getting Started:
 
@@ -72,9 +90,9 @@ SESSION_SECRET=your_example_secret
 The two password values must match. Do not commit either `.env` or
 `frontend/.env.local`.
 
-For a cloud database that requires TLS, such as TiDB Cloud Serverless, set
-`DB_SSL=true` in the deployment environment. Leave it `false` for the local
-Docker MySQL service.
+For the production TiDB Cloud Serverless database, configure the connection
+values as environment variables in the Vercel project and set `DB_SSL=true`.
+Leave it `false` for the local Docker MySQL service.
 
 #### SQL Database Initialization
 
@@ -157,7 +175,8 @@ The repository is organized into four areas: the frontend, backend, Unity code, 
 The frontend is an App Router Next.js application built with TypeScript and React.
 
 - `frontend/app/` contains the home, login, registration, and game pages, as well as server actions, session utilities, and data-access helpers.
-- Login, registration, guest access, and logout are handled by server actions. `iron-session` manages sessions, and `bcryptjs` hashes and verifies passwords.
+- Login, registration, guest access, and logout are handled by Next.js server actions. `iron-session` seals the user ID, username, email, and login state into a cookie; the cookie is HTTP-only, secure in production, and expires after seven days. The session secret is configured with `SESSION_SECRET`.
+- Registration hashes passwords with `bcryptjs` before storing them. Login uses `bcryptjs.compare` to verify the submitted password against the stored hash; plaintext passwords are not stored.
 - Login and registration server actions use `mysql2` to access MySQL; database credentials are read from the frontend environment.
 - The game page embeds the WebGL build in `frontend/public/WebGL Build/` and uses `react-unity-webgl` to pass player information to Unity.
 - The UI uses Chakra UI and Emotion, with theme and icon support from `next-themes` and `react-icons`.
@@ -168,6 +187,8 @@ The frontend is an App Router Next.js application built with TypeScript and Reac
 `Database Backend/GildedGuildDatabase.sql` creates the `GildedGuildDatabase` schema and its `parents`, `users`, `bot`, `gamestats`, and `participants` tables, including their keys and relationships. It also inserts sample development records.
 
 Docker Compose starts MySQL 8.4 and mounts this SQL file into MySQL's initialization directory. MySQL runs it when initializing a new data volume; the named `mysql_data` volume preserves database contents between container runs. The frontend connects to the database through server-side Next.js code using the values in `frontend/.env.local`, based on `frontend/.env.example`.
+
+The `users.password` column stores the password hash created by `bcryptjs` during registration; the login server action reads that hash and verifies it with `bcryptjs.compare`. Authentication session data is managed separately by `iron-session` in the protected cookie, not in a database session table. The sample user passwords inserted by the initial SQL script use SHA2 rather than bcrypt, so those seeded accounts will not pass the app's bcrypt login check; register a new account when testing local authentication.
 
 You can view the database schema at Documentaion -> ERD Diagram.png
 
@@ -189,6 +210,34 @@ The `machine_learning` package contains the Python game simulation, agent implem
 - `machine_learning/agents/model/` stores the PyTorch `.pth` weights loaded by the policies; `machine_learning/agents/onnx_model/` contains ONNX model files, which are used for getting the model data in the Unity application.
 - `machine_learning/agents/model_evaluation/` contains the code used to evaluate the models, and the resulting graphs generated.
 - `machine_learning/tests/` contains the Python test suite for game and agent behavior. Dependencies are listed in `machine_learning/python_requirements.txt`.
+
+#### Model objectives and play styles
+
+| Model | Objective | How it plays |
+| --- | --- | --- |
+| Timmy | Provide a simple baseline bot that learns from random opponents rather than focusing on a high win rate. | Plays straightforwardly, serving as the beginner model and training baseline for the other agents. |
+| Spike | Maximize win rate, with targets of 60%, 50%, and 40% against Timmy in two-, three-, and four-player games. | Focuses on winning above other goals, without a specific target for game length or final-turn points. |
+| Steve | Win while making games last about three turns longer than games played only by Timmy models. | Stalls for a late-game win and tries to slow opponents' progress. |
+| Johnny | Win with a high point total on the final turn. | Sets up a large, flashy final turn instead of trying to win as quickly as possible. |
+| Quentin | Win in as few turns as possible, aiming for about two turns faster than Timmy on average. | Takes risks and generally focuses on its own path to victory rather than responding to opponents. |
+
+#### Model evaluation results
+
+The graphs below compare the models against model combinations and random
+bots.
+
+<table>
+  <tr>
+    <td align="center"><img src="machine_learning/agents/model_evaluation/Graphs/All%20Models%20vs%20Model%20Combinations.png" width="260" alt="All models versus model combinations"><br><sub>All models vs. model combinations</sub></td>
+    <td align="center"><img src="machine_learning/agents/model_evaluation/Graphs/All%20Models%20vs%20Random%20Bots.png" width="260" alt="All models versus random bots"><br><sub>All models vs. random bots</sub></td>
+    <td align="center"><img src="machine_learning/agents/model_evaluation/Graphs/Average%20Turn%20Count%20vs.%20Model%20Combinations.png" width="260" alt="Average turn count versus model combinations"><br><sub>Average turn count vs. model combinations</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="machine_learning/agents/model_evaluation/Graphs/Average%20Turn%20Count%20vs.%20Random%20Bots.png" width="260" alt="Average turn count versus random bots"><br><sub>Average turn count vs. random bots</sub></td>
+    <td align="center"><img src="machine_learning/agents/model_evaluation/Graphs/Final%20Turn%20Points%20Average%20vs.%20Model%20Combinations.png" width="260" alt="Final turn points average versus model combinations"><br><sub>Final turn points average vs. model combinations</sub></td>
+    <td align="center"><img src="machine_learning/agents/model_evaluation/Graphs/Final%20Turn%20Points%20Average%20vs.%20Random%20Bots.png" width="260" alt="Final turn points average versus random bots"><br><sub>Final turn points average vs. random bots</sub></td>
+  </tr>
+</table>
 
 #### Pygame test client
 
@@ -216,3 +265,40 @@ Contains github actions to be performed for every pull request, currently it con
 - Pylint python syntax
 - Pytest python test cases
 - TruffleHog security scanning
+
+## Contributions
+<table>
+  <thead>
+    <th>Jackson Keeler</th>
+    <th>Derek Poss</th>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Manage Git Repo</td>
+      <td>Design Database</td>
+    </tr>
+    <tr>
+      <td>Create ML Gymnasium</td>
+      <td>Create Unity Game</td>
+    </tr>
+    <tr>
+      <td>Created Reinforcement Learning Agents</td>
+      <td>Export Unity game as WebGL</td>
+    </tr>
+    <tr>
+      <td>Created Python Unit Tests</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Created Frontend and Backend systems</td>
+      <td></td>
+    </tr><tr>
+      <td>Created Frontend and Backend systems</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Added React unit tests</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
