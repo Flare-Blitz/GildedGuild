@@ -36,6 +36,9 @@ jobs:
       working-directory: frontend
       run: |
         npm run lint
+    - name: Run Jest tests
+      working-directory: frontend
+      run: npm test -- --runInBand
     - name: Run Cypress end-to-end tests
       working-directory: frontend
       env:
