@@ -1,0 +1,335 @@
+.page {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  padding: clamp(12px, 3vw, 32px);
+  color: #f5ecd8;
+  background-color: #12170f;
+  background-image:
+    radial-gradient(ellipse at 18% 18%, rgba(181, 137, 45, 0.16), transparent 38%),
+    radial-gradient(ellipse at 86% 82%, rgba(91, 112, 67, 0.16), transparent 40%);
+}
+
+.header {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1100px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(205, 166, 77, 0.22);
+}
+
+.logoPlate {
+  box-sizing: border-box;
+  width: 188px;
+  padding: 5px 10px;
+  border: 1px solid rgba(208, 170, 85, 0.8);
+  border-radius: 7px;
+  background: #f1e4c6;
+}
+
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(226, 190, 104, 0.65);
+  border-radius: 50%;
+  background: rgba(210, 170, 82, 0.14);
+  color: #efd58f;
+  font-family: Georgia, serif;
+  font-weight: 700;
+}
+
+.username {
+  max-width: 180px;
+  overflow: hidden;
+  color: #ead9b5;
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logoutForm {
+  margin: 0;
+}
+
+button.logoutButton {
+  min-height: 38px;
+  padding: 7px 13px;
+  border: 1px solid rgba(226, 190, 104, 0.55);
+  border-radius: 7px;
+  background: transparent;
+  color: #ead9b5;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+button.logoutButton:hover {
+  border-color: #e5c46e;
+  background: rgba(226, 190, 104, 0.1);
+}
+
+.main {
+  box-sizing: border-box;
+  display: grid;
+  width: 100%;
+  max-width: 1100px;
+  flex: 1;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  padding: 32px 0;
+}
+
+.welcome {
+  display: grid;
+  gap: 18px;
+}
+
+.eyebrow {
+  color: #d8b962;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.welcomeTitle {
+  max-width: 600px;
+  color: #fff4d7;
+  font-family: Georgia, serif;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.welcomeDescription {
+  max-width: 480px;
+  color: #c7c1ad;
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  line-height: 1.7;
+}
+
+.gameCard {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid rgba(205, 166, 77, 0.48);
+  border-radius: 16px;
+  background: rgba(27, 32, 23, 0.94);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 231, 173, 0.06);
+}
+
+span.gameLabel {
+  align-self: flex-start;
+  padding: 5px 10px;
+  border: 1px solid rgba(226, 190, 104, 0.45);
+  border-radius: 999px;
+  background: rgba(210, 170, 82, 0.14);
+  color: #d8b962;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.gameTitle {
+  color: #fff4d7;
+  font-family: Georgia, serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.gameDescription {
+  color: #c7c1ad;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+a.gameLink {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  margin-top: 4px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #c49b3f;
+  color: #211b10;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 140ms ease,
+    transform 140ms ease;
+}
+
+a.gameLink:hover {
+  transform: translateY(-1px);
+  background: #d7b252;
+}
+
+a.gameLink:focus-visible,
+button.logoutButton:focus-visible {
+  outline: 2px solid #efd58f;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding: 14px 18px;
+  }
+
+  .header {
+    min-height: 52px;
+    padding-bottom: 10px;
+  }
+
+  .logoPlate {
+    width: 150px;
+    padding: 4px 8px;
+  }
+
+  .account {
+    gap: 8px;
+  }
+
+  .username {
+    max-width: 100px;
+    font-size: 0.8rem;
+  }
+
+  .avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  button.logoutButton {
+    min-height: 34px;
+    padding: 6px 9px;
+    font-size: 0.8rem;
+  }
+
+  .dashboardGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 24px 0;
+  }
+
+  .welcome {
+    gap: 12px;
+  }
+
+  .welcomeTitle {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+  }
+
+  .gameCard {
+    gap: 12px;
+    padding: 20px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .page {
+    padding: 8px 20px;
+  }
+
+  .header {
+    min-height: 42px;
+    padding-bottom: 7px;
+  }
+
+  .logoPlate {
+    width: 132px;
+    padding: 3px 7px;
+  }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  button.logoutButton {
+    min-height: 30px;
+    padding: 4px 9px;
+  }
+
+  .dashboardGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: 20px;
+    padding: 10px 0;
+  }
+
+  .welcome {
+    gap: 8px;
+  }
+
+  .welcomeTitle {
+    font-size: clamp(1.6rem, 5vh, 2.25rem);
+  }
+
+  .welcomeDescription {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .gameCard {
+    gap: 9px;
+    padding: 16px;
+  }
+
+  .gameTitle {
+    font-size: 1.25rem;
+  }
+
+  .gameDescription {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  a.gameLink {
+    min-height: 38px;
+    padding: 7px 14px;
+    font-size: 0.85rem;
+  }
+}
