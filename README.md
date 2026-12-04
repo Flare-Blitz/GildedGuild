@@ -260,3 +260,40 @@ Contains github actions to be performed for every pull request, currently it con
 - Pylint python syntax
 - Pytest python test cases
 - TruffleHog security scanning
+
+## Contributions
+<table>
+  <thead>
+    <th>Jackson Keeler</th>
+    <th>Derek Poss</th>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Manage Git Repo</td>
+      <td>Design Database</td>
+    </tr>
+    <tr>
+      <td>Create ML Gymnasium</td>
+      <td>Create Unity Game</td>
+    </tr>
+    <tr>
+      <td>Created Reinforcement Learning Agents</td>
+      <td>Export Unity game as WebGL</td>
+    </tr>
+    <tr>
+      <td>Created Python Unit Tests</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Created Frontend and Backend systems</td>
+      <td></td>
+    </tr><tr>
+      <td>Created Frontend and Backend systems</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Added React unit tests</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
