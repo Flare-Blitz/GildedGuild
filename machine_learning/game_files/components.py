@@ -104,6 +104,21 @@ class Tile:
     points: int
     cost: Cost
 
+    def __post_init__(self):
+        if not isinstance(self.points, int) or isinstance(self.points, bool):
+            raise TypeError("Tile points must be an integer")
+        if self.points < 0:
+            raise ValueError("Tile points cannot be negative")
+        if not isinstance(self.cost, Cost):
+            raise TypeError("Tile cost must be a Cost")
+
+        for color in ("white", "blue", "black", "red", "green"):
+            value = getattr(self.cost, color)
+            if not isinstance(value, int) or isinstance(value, bool):
+                raise TypeError(f"Tile {color} cost must be an integer")
+            if value < 0:
+                raise ValueError(f"Tile {color} cost cannot be negative")
+
     def render(self):
         """Returns a list of strings representing the tile."""
         pts = str(self.points)
@@ -147,11 +162,11 @@ class Tile:
 class TileDeck: # pylint: disable=too-few-public-methods
     """Represents the collection of noble tiles in the game."""
 
-    def __init__(self, cards):
+    def __init__(self, tile_count):
         self.tiles = []
         with open('machine_learning/game_files/tiles.json', 'r', encoding="utf-8") as file:
             data = json.load(file)
-            for _ in range(cards):
+            for _ in range(tile_count):
                 tile_data = data.pop(random.randint(0, len(data) - 1))
                 # Mapping logic if tiles.json uses uppercase keys
                 normalized = {k.lower(): v for k, v in tile_data.items()}
@@ -230,6 +245,7 @@ class Player:
         self.hand = []
         self.points = 0
         self.tiles = []
+        self.last_action: Optional[Action] = None
 
         self.gems = {
             "W" : 0,
@@ -256,6 +272,7 @@ class Player:
         self.hand = []
         self.points = 0
         self.tiles = []
+        self.last_action = None
 
         self.gems = {
             "W" : 0,
@@ -301,9 +318,10 @@ class Player:
 
 class Board:
     """Represents the game board, including decks, players, tiles, and gem piles.
-    Also manages the game state, player turns, and actions."""
+    Also manages the game state, player turns, and actions.
+    Target score is usually 15, but can be changes if desired"""
 
-    def __init__(self, players: list[Player]):
+    def __init__(self, players: list[Player], score: int = 15):
         self.decks = [Deck(1), Deck(2), Deck(3)]
 
         self.player_count = len(players)
@@ -311,6 +329,7 @@ class Board:
         self.starting_player = random.randint(0, self.player_count - 1)
         self.turn_player = self.starting_player
         self.turn_count = 0
+        self.target_score = score
 
         for i, player in enumerate(self.players):
             if not player.name:
@@ -591,7 +610,7 @@ class Board:
 
     def check_victory(self):
         """
-        This function checks to see if a player has won by reaching 15 points or more.
+        This function checks to see if a player has won by reaching target_score points or more.
         It only checks at the end of each turn cycle. 
         Returns the winning player if there is one, otherwise returns None.
         """
@@ -600,7 +619,7 @@ class Board:
             self.turn_count += 1
             winner = None
             for player in self.players:
-                if player.points >= 15 and player.points > max_points:
+                if player.points >= self.target_score and player.points > max_points:
                     winner = player
                     max_points = player.points
 

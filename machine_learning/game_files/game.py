@@ -16,8 +16,8 @@ from machine_learning.game_files.components import(
 class Game:
     """Represents the overall game, managing the game state.
     It takes and processes user actions"""
-    def __init__(self, players: list[Player]):
-        self.board = Board(players)
+    def __init__(self, players: list[Player], target_score: int = 15):
+        self.board = Board(players, target_score)
         self.all_actions = self._generate_all_actions()
 
     def play(self):
@@ -303,7 +303,10 @@ class Game:
         handler = handlers.get(move.action_type)
         if handler is None:
             return False, "Unknown action type"
-        return handler(move)
+        success, message = handler(move)
+        if success:
+            self.board.players[self.board.turn_player].last_action = move
+        return success, message
 
     def _process_take_gems(self, move: Action):
         """Validate and execute a gem-taking action."""
@@ -314,7 +317,7 @@ class Game:
 
         if len(move.colors) == 3:
             valid_colors = all(color in {'W', 'U', 'B', 'R', 'G'}
-                               for color in move.colors)
+                for color in move.colors)
             if len(set(move.colors)) == 3 and valid_colors:
                 return self.board.take_3_gems(*move.colors)
             return False, "When taking 3 gems, they must all be different"

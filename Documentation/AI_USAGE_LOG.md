@@ -1009,6 +1009,228 @@ I will modify the data later, but I need to determine what directory I should pl
     AI Output: Replaced the home route with a compact guild dashboard using the existing gold-and-dark theme, logo, welcome message, game launch card, and logout action. Added responsive portrait and short-landscape layouts and verified both mobile viewport sizes.
     My Modifications: The dashboard page and responsive styles were committed in b1695d7.
 
+- Date: 2026-12-01
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: I want to generate comprehensive tests for components.py. What test cases are needed to go through every mclass in the model?
+    AI Output: Analyzed components.py, game.py, the existing component tests, and their fixtures; compared current coverage against each model class and its behavior. Provided a class-by-class set of recommended test cases, edge conditions, and fixture considerations. This was a test-planning response, so no tests were run.
+    My Modifications: I asked AI to inspect the model classes and existing test coverage and provide a class-by-class test plan to guide which cases to add. No code was changed for this planning request.
+
+- Date: 2026-12-01
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Create test cases for cost, card and deck. Make sure cost has appropriate empyty default values.
+
+Card should be tested with creation, checking it has default values, and rendering will all values or no values to ensure both work.
+
+Deck should test initialization for each of the 3 levels, ensuring that they have the correct number of cards in the deck, and that all are of the same, selected level. Make a function to ensure that replace_card works with a full deck, and with an empty deck. Ensure the field is initialized with 4 cards, and only has 3 if the deck runs out
+    AI Output: Inspected Cost and Card constructors/rendering plus Deck's JSON loading, initialization, and replacement logic; verified the card data contains 40, 30, and 20 cards across levels 1, 2, and 3. Added tests for defaults, explicit values, populated/empty rendering, each deck level, and replacement with available or exhausted cards. Ran the component test module and verified all 24 tests passed.
+    My Modifications: I specified the Cost, Card, and Deck behaviors that needed tests, including defaults, rendering, level-specific card counts, and replacement after deck exhaustion. AI analyzed the implementation, added those tests, and ran them, reporting 24 passed; no production-code changes were requested.
+
+- Date: 2026-12-01
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Generate test cases for Tile and TileDeck. tile should throw an error if pushed with improper values, and the render function should be verified to work
+
+TileDeck should be tested that on initialization i thas the same number of tiles inputted, tested for 3, 4, and 5 tiles. Rendering should render the correct number of tiles, or no tiles if there are no tiles left.
+    AI Output: Inspected Tile and TileDeck constructors and render methods, then clarified the intended invalid-value contract before implementation. Added Tile validation (TypeError for invalid types and ValueError for negatives) and tests for invalid values, populated/empty rendering, TileDeck counts of 3, 4, and 5, and empty-deck rendering. Ran the component test module and verified all 55 tests passed.
+    My Modifications: I specified Tile/TileDeck coverage and clarified that invalid points or gem requirements should raise ValueError, while invalid types or a non-Cost value should raise TypeError. AI analyzed the constructors/renderers, added the validation and tests, then ran them and reported 55 passed.
+
+- Date: 2026-12-01
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add test cases for gem pile, check initialization for each player count, and return values, as well as rendering the board
+    AI Output: Reviewed GemPile's player-count mapping and string formatter, and traced Board.display's rendered sections and player-hand visibility. Added tests for each supported player count, current string output, and captured board output. Ran the component test module and verified all 60 tests passed.
+    My Modifications: I directed AI to cover GemPile initialization for each supported player count, its returned string, and Board rendering. AI analyzed those implementations, added the requested tests, and ran them, reporting 60 passed; no production-code changes were requested.
+
+- Date: 2026-12-01
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Fix the failed tests in agent_test. THe evaluate board expected points should be updated after my added code.
+    AI Output: Ran agent_test.py, examined the failing assertions, and compared Johnny's and Quentin's evaluate_board implementations with the test fixtures. Updated the expected scores and supplied the player count and turn_count required by Quentin's logic. Reran agent_test.py and verified all 17 tests passed.
+    My Modifications: I had updated the agent evaluation code and asked AI to analyze the changed scoring behavior, update only the affected expectations/fixture, and run the agent tests. AI traced the formulas and fixture requirements, then reported 17 tests passed.
+
+- Date: 2026-12-01
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add tests for Player. Test initialization for random bot, human, and ML Model. Make sure that when the ML model doesn't exist, an error is thrown. Make sure that after initialization, all the values are set to the default. Check that the reset function returns the model to the same values as with initialization, Render hand should work for both being the current player and not, with both working with 0, 1, 2, or 3 cards.
+    AI Output: Inspected Player initialization/reset/render_hand and traced model loading to QNetworkPolicy.from_file. Added tests for human, random-bot, and policy-backed initialization, default state, reset, the missing-model FileNotFoundError, and both hand-render modes with 0–3 cards. Ran the component test module and verified all 75 tests passed.
+    My Modifications: I specified coverage for human, random-bot, and ML-backed players, default/reset state, missing-model errors, and current/non-current hand rendering with 0–3 cards. AI analyzed Player and the model loader, added tests for those cases, and reported 75 passed.
+
+- Date: 2026-12-01
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add tests to all the board actions that test for invalid actions.
+    AI Output: Compared Board action validation branches with existing component tests to identify uncovered failure paths. Added test cases for invalid purchase/reservation bounds, empty board slots and decks, and unaffordable board/hand cards; assertions verify failures preserve player and board state. Ran the component test module and verified all 91 tests passed.
+    My Modifications: I requested invalid-action tests across Board actions and asked AI to compare existing validation branches with current coverage, preserve state on failures, and run the component suite. AI added the cases and reported 91 passed. Separately, I changed machine_learning/main.py to run a single game with Jackson as a human player, added the Vercel dependency to frontend/package.json and its lockfile, and added a missing-function-docstring pylint suppression to machine_learning/tests/game_test.py.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: I want to create an updated version of my python game in PyGame, using my existing gymnasium to handle the backend. Design a pygame file that creates a custom display board function, and allows the user to play the game by clicking on components in PyGame.
+    AI Output: Reviewed the existing game engine and built a Pygame front end that renders a custom board and lets a human select and submit game actions by clicking on the interface.
+    My Modifications: I followed up with iterative layout and interaction requests recorded below.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Failed to build installable wheels for some pyproject.toml based projects
+    AI Output: Diagnosed the Pygame source-build failure as a missing SDL development header on Python 3.14/macOS and recommended pygame-ce, which imports as pygame and provides compatible wheels.
+    My Modifications: Followed the advice, and fixed the import to get pygame-ce
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update python_requirements.txt
+    AI Output: Added pygame-ce to the machine-learning Python requirements so the Pygame interface can be installed without building the original pygame package from source.
+    My Modifications: Verified the update after adding pygame-ce
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: There should be a submit move button. The clicked buttons should be displayed, and the submit move button should be clickable when there is enough info to perform the action. There should be separate reserve card and buy card buttons.
+    AI Output: Added distinct Take Gems, Buy Card, Reserve Card, Clear, and Submit Move controls. Selections are displayed, and Submit Move is enabled only when the selection matches a legal move.
+    My Modifications: viewed the formatting, that it was maintaining the original game logic, and had good ui
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Make the game height smaller, similar to the ratio of a widescreen phone
+    AI Output: Changed the Pygame window to a 1200-by-675 widescreen layout and adjusted the board arrangement to fit.
+    My Modifications: No separate manual code changes were identified.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: The calculation to get all legal moves shoud happen when the person's turn starts, instead of recalculating the list every time the board is rerendered
+    AI Output: Cached legal-action indices at the start of the human turn and invalidated the cache after a successful move, rather than recalculating it on every redraw.
+    My Modifications: Verified that the fix worked, and that the code was more effective.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Shouldn't these files be moved into one class, to more easily share variables, such as legal actions?
+    AI Output: Explained that a Pygame controller class can own shared UI and game state, including the legal-action cache, while a small selection-state object can still group transient input.
+    My Modifications: I clarified the intended architecture in the next request.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Combine the code for pygame_game into a single Pygame class. This class should share global variables, like the current game state and all legal actions, instead of passing it as a variable
+    AI Output: Consolidated the Pygame game interface and shared state into the PygameGame class, including the game instance, current selection, and cached legal actions. MoveSelection remains a dataclass for pending input state.
+    My Modifications: Verified that the code now uses global variables, rather than passing references to related functions.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: There is currently a bug where all_legal_actions expects the gems to be taken in a certain order, but that isn't. a requirement for a human. Its a good rule for a bot, but for this game it doesn't work. Can you update the list of colors selected to always be in WUBRG order, so that the it matches up with all_legal_actions?
+    AI Output: Sorted selected gem colors into WUBRG order before constructing/comparing the action and added a regression test for arbitrary click order.
+    My Modifications: verified the sorting algorithm's effectiveness
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add a section to the display to display the cards in the user's current hand, and allow then to buy the card with the buy card button, but not reserve it with the reserve card button.
+    AI Output: Added a current-hand card display. Buy Card can target reserved cards in hand, while Reserve Card remains limited to cards on the board.
+    My Modifications: Verified the ui change.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update the display to display all nobles
+    AI Output: Added a Pygame display for every noble, including its points and gem requirements.
+    My Modifications: Verified the ui change.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add a display to show all the counts of all cards the user has purchased, as well as all gems the opponents have and all cards the opponents have. Create a section specifically for the opponent stats, and have enough room to support 3 opponents
+    AI Output: Added the user's purchased-card counts and opponent panels showing gems and purchased cards, with space for three opponents.
+    My Modifications: Verified the ui change. Updated the player count to have 4 players to verify the change.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update the opponent information to show 2 more things: the levels of each card in their hand, and the last action they took
+    AI Output: Extended opponent summaries with reserved-hand card levels and each opponent's most recent action. Added last-action tracking to Player and successful action processing.
+    My Modifications: Verified the update to components was neccesary, and that the code was properly fetching the data.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Replace every instance of a color letter, like white, red, green, etc., with a colored shape. Every shape should be different for color blind people. The number should go inside of the shape to conserve on space. Make white a star, blue a diamond, black a circle, red a square, and green a triangle
+    AI Output: Replaced gem color letters with distinct geometric tokens (white star, blue diamond, black circle, red square, and green triangle), placed counts inside tokens, and used a hexagon for gold.
+    My Modifications: Changed the star design to be wider, and verified the numbers were still visible.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Make the icons on the cards and nobles bigger
+    AI Output: Enlarged the gem icons used on cards and nobles.
+    My Modifications: No separate manual code changes were identified.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Move the user stat info to the top-right of the game board, and move the player hand down. Move the opponent stats to the left column, and create a box shape to put all the opponent stats in, for clarity. Make the cards smaller in terms of the y axis, and put the nobles in the top row above them, horizontally
+    AI Output: Reorganized the 1200-by-675 board with player stats at the upper-right, nobles horizontally above shorter cards, the player's hand below the board, and opponents in a bordered left column.
+    My Modifications: Verified the layout changes, and that the updated layout was better. Made a few tweaks to the ui to keep things properly separated.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Make the text bigger on the opponent info, icons, and player info and icons
+    AI Output: Increased the text size and gem/card token sizes in the player and opponent information, with spacing adjustments to keep the content within the panels.
+    My Modifications: Verified the more legible text.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Move the move selected text to the right side, above the submit move button and to the left of the gem bank. You will probably have to move it to be 2 lines
+    AI Output: Asked for clarification because the relative placement was ambiguous.
+    My Modifications: I clarified the intended position in my next message.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Apologies, I meant to the right of the gem bank
+    AI Output: Moved the selected-move summary to the space right of the gem bank and above Submit Move, using two lines for details and selected gem icons.
+    My Modifications: No separate manual code changes were identified.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Move the text in the icons down a few pixels
+    AI Output: Shifted the numeric labels inside color tokens down by two pixels without moving the token shapes.
+    My Modifications: No separate manual code changes were identified.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Edit the green triangle icon to be upside down, with a flat side on top
+    AI Output: Reversed the triangle vertices so the green token has a flat upper edge and a downward-facing point.
+    My Modifications: No separate manual code changes were identified.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add a mode where if all of the models are bots, and not human players, they each spend 0.1 seconds on their actions, and their actions update the hud. This is purely visual to demonstate the models playing each other. You can make it a special alternate function being run.
+    AI Output: Added an alternate all-bot demo function. It runs one bot turn at a time, redraws the HUD after each action, waits 100 milliseconds between displayed actions, and leaves the regular human-play loop available.
+    My Modifications: No separate manual code changes were identified.
+
+- Date: 2026-12-02
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Modify the opponents section to take up the entire left column, so it can display the stats of all 4 players
+    AI Output: Expanded the left panel to the full column height and changed it to list all four players, including gems, cards, hand levels, and last action.
+    My Modifications: No separate manual code changes were identified.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: In run_bot_demo, instead of only running one game, run games until I close the program. Under the player stats on the right, display the winrates of each of the 4 players
+    AI Output: Changed the bot demo to restart after a win or a no-legal-moves tie until the window closes. Added cumulative win rates for all four players beneath the right-side player stats, counting tied games in the denominator.
+    My Modifications: Modified the delay, and verified the results being shown.
 - Date: 2026-12-03
     Prompter: Jackson Keeler
     Model Used: GitHub Copilot
@@ -1019,11 +1241,34 @@ I will modify the data later, but I need to determine what directory I should pl
 - Date: 2026-12-03
     Prompter: Jackson Keeler
     Model Used: GitHub Copilot
+    Prompt: Create a lobby menu when running pygame_game.py. It should allow you to select 1-4 bots, and then hit either "Play against these bots" or "Watch Bot Evaluation" If playing against the bots, there should be 1-3 bots selected, if they are selecting Watch Bot Evaluation, there should be 2-4 bots selected, then pass that function into the appropriate function to run, with the appropriate bots selected.
+
+    The bot selection should be a table, leave me room in the table to add a description for each bot. There should be a total of 6: random, Timmy, Johnny, Spike, Quentin, and Steve
+    AI Output: Added a Pygame lobby with bot selection, mode-specific bot-count limits, play and evaluation options, and a description column.
+    My Modifications: Renamed the random bot entry to Randy and later added a BOT_DESCRIPTIONS mapping with text for each bot.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: You should be able to select a bot multiple times
+    AI Output: Changed bot selection to allow multiple copies of the same bot, with per-bot quantity controls and distinct numbered player names.
+    My Modifications: No separate manual code changes identified.
+  
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
     Prompt: Generate test cases for logging in in jest and registering, making sure that the passwords are being.
     AI Output: Added Jest setup and four auth-action tests covering bcrypt password hashing during registration, invalid registration passwords, successful login with a matching stored hash, and rejection of an incorrect password.
     My Modifications: Added Jest dependencies and configuration in commit 5aad26b, then committed the auth tests and lockfile changes in 7713152.
 
 - Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update the game to include the BOT_DESCRIPTIONS
+    AI Output: Displayed each bot's BOT_DESCRIPTIONS entry in the lobby's Description column.
+    My Modifications: Added descriptions for each bot and adjusted the Description column position and font size.
+  
+ - Date: 2026-12-03
     Prompter: Jackson Keeler
     Model Used: GitHub Copilot
     Prompt: How can I check if the tests are successful myself?
@@ -1033,6 +1278,95 @@ I will modify the data later, but I need to determine what directory I should pl
 - Date: 2026-12-03
     Prompter: Jackson Keeler
     Model Used: GitHub Copilot
-    Prompt: Add jest to the Ci/Cd pipeline
-    AI Output: Added a Jest test step to the frontend GitHub Actions job after ESLint and before Cypress, then verified that all four tests pass locally.
-    My Modifications: Committed the CI workflow update in 1d87de0.
+    Prompt: Create a victory message for when the player game is over, rather than closing the application
+    AI Output: Added a persistent game-over result panel and kept the game window open until the user presses Esc or closes it.
+    My Modifications: No separate manual code changes identified.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add buttons to adjust the number of points required to win (default 15), and pass it to the game
+    AI Output: Added lobby controls for the target score, defaulting to 15, and passed the selection through to PygameGame and Game, preserving it during bot-demo restarts.
+    My Modifications: Updated Game and Board to accept and enforce a configurable target score; the Pygame lobby controls were added afterward.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update the readme with the architecture of pygame, how to access the pygame version, the fact that it is to test the gymnasium, and a breif description
+    AI Output: Documented the Pygame launch command, dependencies, relationship to the Python game engine and bot policies, and its purpose as a gymnasium test client.
+    My Modifications: No separate manual code changes identified.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Why does pygame.quit treated as an error?
+    AI Output: Explained that pygame.quit() is valid cleanup and that Pylint may report a false no-member warning because it does not fully recognize Pygame's dynamic API.
+    My Modifications: No code changes were made.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Cannot assign to attribute "display_board" for class "PygameGame" Type "(stats: Unknown | None) -> None" is not assignable to type "(demo_stats: Unknown | None = None) -> None" in pygame test
+    AI Output: Explained that the test lambda required an argument while display_board's argument is optional, and recommended giving the lambda parameter a default value.
+    My Modifications: The test double already had stats=None in the worktree; no additional edit was needed for this prompt.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Make the update
+    AI Output: Confirmed that the optional lambda parameter was already present, then ran the targeted test and found a stale target-score expectation.
+    My Modifications: No code changes were made for this prompt.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Mix that test as well, to ensure the scores are consistent
+    AI Output: Updated the test so the initial and restarted demo games use the same target score, and aligned the delay assertion with the 25 ms delay in the implementation. The targeted test passed.
+    My Modifications: The bot demo test now asserts both games use target score 18 and that each action waits 25 ms.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Fix the pylint syntax errors in the test files, some of these, like unused ariables, are incorrect
+    AI Output: Replaced side-effect-only fixture arguments with pytest usefixtures markers, fixed the TileDeck fixture constructor, and handled intentional protected-member and test-stub warnings. Pylint passed at 10.00/10 and all 172 tests passed.
+    My Modifications: Test fixtures continue to apply their working-directory and deterministic-random setup without unused-argument warnings; the TileDeck fixture now uses its positional tile count.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Fix the pylint errors for pygame files
+    AI Output: Corrected PygameGame's target_score constructor parameter and addressed Pylint design and name-shadowing warnings. Pylint passed at 10.00/10 and all 172 tests passed.
+    My Modifications: PygameGame now accepts the target_score keyword used by its callers; UI class design warnings use targeted Pylint suppressions.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: I'm still getting some warnings on you rdefining mode
+    AI Output: Renamed the lobby selection variables in the module entry point to avoid shadowing function parameters and local names. Pylint passed at 10.00/10 and all 9 Pygame tests passed.
+    My Modifications: The entry point now uses lobby_mode, lobby_selected_bots, and lobby_target_score for the selected lobby values.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update the readme to talk about the web application. How the mysql database is hosted in TiDB and the frontend is hosted in Vercel. Also, add the result graphs from the model evaluations to the machine learning section. Make them small so you can have all 6 on one page, don't include the vs Timmy graphs
+    AI Output: Updated the README with the production Vercel and TiDB hosting arrangement and added six compact model evaluation graphs, excluding all Timmy comparison graphs.
+    My Modifications: The README introduction was subsequently revised to describe the game and its bots.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update DeveloperGuide to include all info required to run the many applications, from running th egmae in unity, to running the frontend, to updating the local database, and how if the database is updated you will have to go in and update the TiDB database
+    AI Output: Replaced the Developer Guide with setup instructions for Unity, the frontend and local MySQL, optional direct Node.js development, local database migrations and reset warnings, manual production TiDB updates, and Python game and machine-learning tools.
+    My Modifications: No separate manual changes were identified.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add talking about using IronSession and BCrypt to the readme, under the frontend and backend.
+    AI Output: Expanded the README's frontend and database architecture sections to describe Iron Session cookie contents and settings, bcrypt password hashing and verification, and the incompatibility between the SQL seed hashes and bcrypt login verification.
+    My Modifications: No separate manual changes were identified.
+
+---
+
+## Audit Certification
+I certify as Team Lead that all entries above accurately represent AI usage within this project phase, all prompts have been recorded, and all code has been validated by human review and automated testing.

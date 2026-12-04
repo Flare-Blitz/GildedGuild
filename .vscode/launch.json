@@ -5,6 +5,13 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Run Pygame Game",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "machine_learning.pygame.pygame_game",
+            "cwd": "${workspaceFolder}"
+        },
+        {
             "name": "Debug Timmy",
             "type": "debugpy",
             "request": "launch",
