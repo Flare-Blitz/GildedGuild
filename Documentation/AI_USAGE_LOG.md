@@ -908,8 +908,6 @@ I will modify the data later, but I need to determine what directory I should pl
     AI Output: Updated the README requirements using the checked-in project configuration, then revised the frontend, database backend, and machine-learning architecture descriptions based on the current source and folder structure. Left the Gilded_Guild_Alpha section unchanged.
     My Modifications: I simplified some of the README changes, added more detail to the Machine Learning section, and added a Documentation section.
 
-## Additional Usage Entries (2026-12-03)
-
 - Date: 2026-12-03
     Prompter: Jackson Keeler
     Model Used: GitHub Copilot
@@ -958,3 +956,62 @@ I will modify the data later, but I need to determine what directory I should pl
     Prompt: Update my database to include TLS
     AI Output: Added conditional TLS configuration to both MySQL pools using DB_SSL, added DB_SSL=false to the frontend environment template, documented enabling DB_SSL=true for cloud databases in README.md, and verified the frontend build and lint.
     My Modifications: Verified the contents, updated the readme, and set up the application with the updatated env variable
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Error: Reading source code for parsing failed
+    An unexpected error happened while trying to read the source code to parse: reading file "/app/app/layout.tsx"
+
+    Why is the login page tying to read app/app/layout.tsx?
+    AI Output: Explained that Next.js parses the root App Router layout for every route, including login, and that Docker maps the frontend project to /app, making the host frontend/app/layout.tsx appear as /app/app/layout.tsx. Clarified that the message indicates a read/parse failure, not that the login page explicitly imports the layout.
+    My Modifications: No code changes were made for this explanation.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Generate a UI mockup for the login page, using Chakra UI. It should include a tag for the game "Play a game against reinforcement learning bots" use the GuilgedGuildLogo.png as the UI design. The UI should be filled with regal colors, like gold, as well as the tan representing old paper for inputs
+    AI Output: Created a regal login-page mockup with the Gilded Guild logo, the requested reinforcement-learning-bots tag, gold accents, parchment-colored inputs, and the existing login, guest-login, and registration actions.
+    My Modifications: The frontend UI updates were later committed together in commit b1695d7.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Save this UI style to a css file, and reuse components to also update the register page.
+    AI Output: Extracted the shared authentication layout, fields, buttons, and footer into reusable components and a CSS module, then applied the same theme to registration while retaining its validation and submission flow.
+    My Modifications: The shared authentication UI and registration changes were committed in b1695d7.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: How can I update the register page to not reset the inputs if there is an invalid value?
+    AI Output: Explained that uncontrolled inputs reset after a completed Server Action and recommended controlled inputs whose values are held in client-side useState, while keeping passwords out of the action's returned state.
+    My Modifications: No code changes were made in response to this guidance-only prompt.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Implement the update, and use a use state to track the variables
+    AI Output: Added controlled username, email, and password inputs to registration using useState and extended the shared AuthField component to pass value and onChange props. Verified that values remain after server-side validation errors.
+    My Modifications: The registration state and shared-field changes were committed in b1695d7.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Also update the login page to not reset the values
+    AI Output: Added controlled login fields using useState and useActionState. Invalid credentials now return an inline error instead of redirecting and remounting the form; successful login still redirects. Verified that the entered values persist after an invalid login.
+    My Modifications: The login form and action updates were committed in b1695d7.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Create the ui for the dashboard page, give it a similar color theme but keep it simple, make it all able to fit on a horizontal or vertical mobile screen.
+    AI Output: Replaced the home route with a compact guild dashboard using the existing gold-and-dark theme, logo, welcome message, game launch card, and logout action. Added responsive portrait and short-landscape layouts and verified both mobile viewport sizes.
+    My Modifications: The dashboard page and responsive styles were committed in b1695d7.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Why did you create an agents.md file?
+    AI Output: Clarified that frontend/AGENTS.md was generated by Next.js during the assistant-run next dev browser checks, not added as part of the dashboard implementation, and acknowledged that this incidental untracked file should have been called out.
+    My Modifications: No code changes were made to frontend/AGENTS.md.
