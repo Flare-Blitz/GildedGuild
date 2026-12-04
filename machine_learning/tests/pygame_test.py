@@ -63,7 +63,7 @@ def test_game_over_message_remains_open_until_window_close(monkeypatch):
     pygame_game.all_legal_actions = None
     pygame_game.clock = SimpleNamespace(tick=lambda _fps: None)
     displayed_messages = []
-    pygame_game.display_board = lambda: displayed_messages.append(
+    pygame_game.display_board = lambda _demo_stats=None: displayed_messages.append(
         pygame_game.selection.status_message
     )
     event_batches = iter([

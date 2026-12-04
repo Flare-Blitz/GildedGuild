@@ -566,7 +566,7 @@ class PygameGame:  # pylint: disable=too-many-instance-attributes
         self.selection.gems.append(color)
         self.selection.gems.sort(key=self.GEM_COLORS.index)
 
-    def display_board(self, demo_stats=None):
+    def display_board(self, demo_stats: BotDemoStats | None = None):
         """Draw the current board, selection state, and action controls."""
         self.screen.fill((35, 85, 65))
         self._draw_player_stats(demo_stats)
