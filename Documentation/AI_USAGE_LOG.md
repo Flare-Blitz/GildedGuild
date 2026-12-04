@@ -1181,3 +1181,52 @@ TileDeck should be tested that on initialization i thas the same number of tiles
     Prompt: Update the readme with the architecture of pygame, how to access the pygame version, the fact that it is to test the gymnasium, and a breif description
     AI Output: Documented the Pygame launch command, dependencies, relationship to the Python game engine and bot policies, and its purpose as a gymnasium test client.
     My Modifications: No separate manual code changes identified.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Why does pygame.quit treated as an error?
+    AI Output: Explained that pygame.quit() is valid cleanup and that Pylint may report a false no-member warning because it does not fully recognize Pygame's dynamic API.
+    My Modifications: No code changes were made.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Cannot assign to attribute "display_board" for class "PygameGame" Type "(stats: Unknown | None) -> None" is not assignable to type "(demo_stats: Unknown | None = None) -> None" in pygame test
+    AI Output: Explained that the test lambda required an argument while display_board's argument is optional, and recommended giving the lambda parameter a default value.
+    My Modifications: The test double already had stats=None in the worktree; no additional edit was needed for this prompt.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Make the update
+    AI Output: Confirmed that the optional lambda parameter was already present, then ran the targeted test and found a stale target-score expectation.
+    My Modifications: No code changes were made for this prompt.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Mix that test as well, to ensure the scores are consistent
+    AI Output: Updated the test so the initial and restarted demo games use the same target score, and aligned the delay assertion with the 25 ms delay in the implementation. The targeted test passed.
+    My Modifications: The bot demo test now asserts both games use target score 18 and that each action waits 25 ms.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Fix the pylint syntax errors in the test files, some of these, like unused ariables, are incorrect
+    AI Output: Replaced side-effect-only fixture arguments with pytest usefixtures markers, fixed the TileDeck fixture constructor, and handled intentional protected-member and test-stub warnings. Pylint passed at 10.00/10 and all 172 tests passed.
+    My Modifications: Test fixtures continue to apply their working-directory and deterministic-random setup without unused-argument warnings; the TileDeck fixture now uses its positional tile count.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Fix the pylint errors for pygame files
+    AI Output: Corrected PygameGame's target_score constructor parameter and addressed Pylint design and name-shadowing warnings. Pylint passed at 10.00/10 and all 172 tests passed.
+    My Modifications: PygameGame now accepts the target_score keyword used by its callers; UI class design warnings use targeted Pylint suppressions.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: I'm still getting some warnings on you rdefining mode
+    AI Output: Renamed the lobby selection variables in the module entry point to avoid shadowing function parameters and local names. Pylint passed at 10.00/10 and all 9 Pygame tests passed.
+    My Modifications: The entry point now uses lobby_mode, lobby_selected_bots, and lobby_target_score for the selected lobby values.

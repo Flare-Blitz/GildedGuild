@@ -80,7 +80,7 @@ def create_lobby_players(mode: str, selected_bots: list[str]) -> list[Player]:
     return players
 
 
-class PygameGame:
+class PygameGame:  # pylint: disable=too-many-instance-attributes
     """Own the Pygame interface, selections, game state, and legal-action cache."""
 
     WIDTH, HEIGHT = 1200, 675
@@ -782,12 +782,12 @@ def run_bot_demo():
 if __name__ == "__main__":
     lobby_selection = BotLobby().run()
     if lobby_selection is not None:
-        mode, selected_bots, target_score = lobby_selection
+        lobby_mode, lobby_selected_bots, lobby_target_score = lobby_selection
         game = PygameGame(
-            create_lobby_players(mode, selected_bots),
-            target_score=target_score,
+            create_lobby_players(lobby_mode, lobby_selected_bots),
+            target_score=lobby_target_score,
         )
-        if mode == "watch":
+        if lobby_mode == "watch":
             game.run_bot_demo()
         else:
             game.run()

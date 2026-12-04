@@ -33,7 +33,7 @@ BOT_DESCRIPTIONS = {
 }
 
 
-class BotLobby:
+class BotLobby:  # pylint: disable=too-few-public-methods
     """Let the user choose bots and start a play or evaluation session."""
 
     WIDTH, HEIGHT = 1200, 675
