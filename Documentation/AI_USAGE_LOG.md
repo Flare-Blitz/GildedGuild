@@ -1230,3 +1230,24 @@ TileDeck should be tested that on initialization i thas the same number of tiles
     Prompt: I'm still getting some warnings on you rdefining mode
     AI Output: Renamed the lobby selection variables in the module entry point to avoid shadowing function parameters and local names. Pylint passed at 10.00/10 and all 9 Pygame tests passed.
     My Modifications: The entry point now uses lobby_mode, lobby_selected_bots, and lobby_target_score for the selected lobby values.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update the readme to talk about the web application. How the mysql database is hosted in TiDB and the frontend is hosted in Vercel. Also, add the result graphs from the model evaluations to the machine learning section. Make them small so you can have all 6 on one page, don't include the vs Timmy graphs
+    AI Output: Updated the README with the production Vercel and TiDB hosting arrangement and added six compact model evaluation graphs, excluding all Timmy comparison graphs.
+    My Modifications: The README introduction was subsequently revised to describe the game and its bots.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update DeveloperGuide to include all info required to run the many applications, from running th egmae in unity, to running the frontend, to updating the local database, and how if the database is updated you will have to go in and update the TiDB database
+    AI Output: Replaced the Developer Guide with setup instructions for Unity, the frontend and local MySQL, optional direct Node.js development, local database migrations and reset warnings, manual production TiDB updates, and Python game and machine-learning tools.
+    My Modifications: No separate manual changes were identified.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add talking about using IronSession and BCrypt to the readme, under the frontend and backend.
+    AI Output: Expanded the README's frontend and database architecture sections to describe Iron Session cookie contents and settings, bcrypt password hashing and verification, and the incompatibility between the SQL seed hashes and bcrypt login verification.
+    My Modifications: No separate manual changes were identified.
