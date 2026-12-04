@@ -1137,3 +1137,47 @@ TileDeck should be tested that on initialization i thas the same number of tiles
     Prompt: In run_bot_demo, instead of only running one game, run games until I close the program. Under the player stats on the right, display the winrates of each of the 4 players
     AI Output: Changed the bot demo to restart after a win or a no-legal-moves tie until the window closes. Added cumulative win rates for all four players beneath the right-side player stats, counting tied games in the denominator.
     My Modifications: Modified the delay, and verified the results being shown.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Create a lobby menu when running pygame_game.py. It should allow you to select 1-4 bots, and then hit either "Play against these bots" or "Watch Bot Evaluation" If playing against the bots, there should be 1-3 bots selected, if they are selecting Watch Bot Evaluation, there should be 2-4 bots selected, then pass that function into the appropriate function to run, with the appropriate bots selected.
+
+    The bot selection should be a table, leave me room in the table to add a description for each bot. There should be a total of 6: random, Timmy, Johnny, Spike, Quentin, and Steve
+    AI Output: Added a Pygame lobby with bot selection, mode-specific bot-count limits, play and evaluation options, and a description column.
+    My Modifications: Renamed the random bot entry to Randy and later added a BOT_DESCRIPTIONS mapping with text for each bot.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: You should be able to select a bot multiple times
+    AI Output: Changed bot selection to allow multiple copies of the same bot, with per-bot quantity controls and distinct numbered player names.
+    My Modifications: No separate manual code changes identified.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update the game to include the BOT_DESCRIPTIONS
+    AI Output: Displayed each bot's BOT_DESCRIPTIONS entry in the lobby's Description column.
+    My Modifications: Added descriptions for each bot and adjusted the Description column position and font size.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Create a victory message for when the player game is over, rather than closing the application
+    AI Output: Added a persistent game-over result panel and kept the game window open until the user presses Esc or closes it.
+    My Modifications: No separate manual code changes identified.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Add buttons to adjust the number of points required to win (default 15), and pass it to the game
+    AI Output: Added lobby controls for the target score, defaulting to 15, and passed the selection through to PygameGame and Game, preserving it during bot-demo restarts.
+    My Modifications: Updated Game and Board to accept and enforce a configurable target score; the Pygame lobby controls were added afterward.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update the readme with the architecture of pygame, how to access the pygame version, the fact that it is to test the gymnasium, and a breif description
+    AI Output: Documented the Pygame launch command, dependencies, relationship to the Python game engine and bot policies, and its purpose as a gymnasium test client.
+    My Modifications: No separate manual code changes identified.

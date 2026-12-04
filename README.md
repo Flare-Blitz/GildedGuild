@@ -20,6 +20,7 @@ This is a repository housing the code for the GildedGuild Senior Design Project.
   - `pytest`
   - `pylint`
   - `matplotlib`
+  - `pygame-ce`
 
 #### Gilded_Guild_Alpha Requirements
 - Unity Hub
@@ -127,7 +128,17 @@ the GildedGuild game
 - python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install pytest
+python -m pip install -r machine_learning/python_requirements.txt
+
+#### Run the Pygame test client
+
+From the repository root, run:
+
+```bash
+python -m machine_learning.pygame.pygame_game
+```
+
+The lobby lets you play a game using the gymnasium infastructure, it lets you pick the target score, and the bots to play against, as well as whether to play the game or run evaluation games.
 
 #### Play a preset game against Timmy, Spike, and Johnny
 from root directory
@@ -178,6 +189,19 @@ The `machine_learning` package contains the Python game simulation, agent implem
 - `machine_learning/agents/model/` stores the PyTorch `.pth` weights loaded by the policies; `machine_learning/agents/onnx_model/` contains ONNX model files, which are used for getting the model data in the Unity application.
 - `machine_learning/agents/model_evaluation/` contains the code used to evaluate the models, and the resulting graphs generated.
 - `machine_learning/tests/` contains the Python test suite for game and agent behavior. Dependencies are listed in `machine_learning/python_requirements.txt`.
+
+#### Pygame test client
+
+`machine_learning/pygame/pygame_game.py` provides a graphical interface for
+testing the Python game simulation (the project's "gymnasium") and its bot
+policies. `BotLobby` selects bots and the target score; `PygameGame` renders
+the board and handles player input. Both use the shared `Game` engine in
+`machine_learning/game_files/game.py`, which uses the board, players, and rules
+defined in `machine_learning/game_files/components.py`. Trained bots choose
+moves through the shared policy code in `machine_learning/agents/`.
+
+This is a development and testing interface for the Python simulation, not a
+separate game engine or the Unity/web client.
 
 ### Documentation
 - `AI_USAGE_LOG.md` contains all prompts to generative AI that were directly used to help create this project
