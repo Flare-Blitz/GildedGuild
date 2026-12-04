@@ -908,9 +908,53 @@ I will modify the data later, but I need to determine what directory I should pl
     AI Output: Updated the README requirements using the checked-in project configuration, then revised the frontend, database backend, and machine-learning architecture descriptions based on the current source and folder structure. Left the Gilded_Guild_Alpha section unchanged.
     My Modifications: I simplified some of the README changes, added more detail to the Machine Learning section, and added a Documentation section.
 
----
+## Additional Usage Entries (2026-12-03)
 
-## Audit Certification
-I certify as Team Lead that all entries above accurately represent AI usage within this project phase, all prompts have been recorded, and all code has been validated by human review and automated testing.
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: How do I setup this application on a web application using vercel and aiven. Provide detailed step-by-step instructions
+    AI Output: Reviewed the repository's Next.js, MySQL, and Unity WebGL setup and provided deployment steps for Vercel and Aiven, including environment variables, database initialization, and production cautions.
+    My Modifications: No code changes were made for this setup guidance.
 
-**Team Lead Signature:** *Jackson Keeler* — **Date:** November 5, 2026
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Actually, use TiDB, give me the plan for using that to store my mysql database
+    AI Output: Replaced the Aiven plan with TiDB Cloud guidance, covering MySQL-compatible cluster setup, schema/data import, TLS requirements, Vercel settings, and testing.
+    My Modifications: Added all of the environement variables to the application.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Do I also need to specify MYSQL_ROOT_PASSWORD?
+    AI Output: Explained that MYSQL_ROOT_PASSWORD is for the local Docker MySQL container, while the deployed app should use the TiDB account password in DB_PASSWORD.
+    My Modifications: No code changes were made.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: If I update main, will it be automatically updated on the live application?
+    AI Output: Explained that pushes to main deploy automatically only when the Vercel project is linked to the repository and main is configured as the production branch; noted environment-variable and database-migration exceptions.
+    My Modifications: No code changes were made.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: [Redacted deployment URL]/login 500 (Internal Server Error); [redacted script ID].js:1 Uncaught Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings. Do these errors indivcate improper database setup?
+    AI Output: Explained that React #441 indicates a Server Component render failure and the 500 alone does not establish a database cause. Noted that the login page render does not itself query the database and recommended checking Vercel runtime logs.
+    My Modifications: No code changes were made.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Error: Connections using insecure transport are prohibited. See https://docs.pingcap.com/tidbcloud/secure-connections-to-serverless-tier-clusters. [Deployment-specific stack paths and digest omitted.] {code: "ER_UNKNOWN_ERROR", errno: 1105, sqlState: "HY000", sqlMessage: "Connections using insecure transport are prohibited."}
+    AI Output: Identified that the app was reaching TiDB without TLS and recommended enabling TLS in both MySQL connection pools.
+    My Modifications: No code changes were made in response to this diagnostic explanation.
+
+- Date: 2026-12-03
+    Prompter: Jackson Keeler
+    Model Used: GitHub Copilot
+    Prompt: Update my database to include TLS
+    AI Output: Added conditional TLS configuration to both MySQL pools using DB_SSL, added DB_SSL=false to the frontend environment template, documented enabling DB_SSL=true for cloud databases in README.md, and verified the frontend build and lint.
+    My Modifications: Verified the contents, updated the readme, and set up the application with the updatated env variable
