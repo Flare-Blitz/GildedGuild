@@ -102,8 +102,9 @@ def test_card_render_works_with_no_values():
     ("level", "expected_total_cards"),
     [(1, 40), (2, 30), (3, 20)],
 )
+@pytest.mark.usefixtures("game_files_cwd", "deterministic_random")
 def test_deck_initializes_with_cards_of_selected_level(
-    game_files_cwd, deterministic_random, level, expected_total_cards
+    level, expected_total_cards
 ):
     deck = Deck(level)
 
@@ -204,28 +205,27 @@ def test_tile_render_works_without_requirements():
 
 # Test TileDeck
 @pytest.mark.parametrize("tile_count", [3, 4, 5])
-def test_tile_deck_initializes_requested_number_of_tiles(
-    game_files_cwd, deterministic_random, tile_count
-):
+@pytest.mark.usefixtures("game_files_cwd", "deterministic_random")
+def test_tile_deck_initializes_requested_number_of_tiles(tile_count):
     tile_deck = TileDeck(tile_count)
 
     assert len(tile_deck.tiles) == tile_count
 
 
 @pytest.mark.parametrize("tile_count", [3, 4, 5])
-def test_tile_deck_render_has_requested_number_of_tiles(
-    game_files_cwd, deterministic_random, tile_count
-):
+@pytest.mark.usefixtures("game_files_cwd", "deterministic_random")
+def test_tile_deck_render_has_requested_number_of_tiles(tile_count):
     rendered = TileDeck(tile_count).render_row()
 
     assert len(rendered.splitlines()) == 4
     assert rendered.splitlines()[0].count("╔═════════╗") == tile_count
 
 
-def test_empty_tile_deck_renders_no_tiles(game_files_cwd, deterministic_random):
+@pytest.mark.usefixtures("game_files_cwd", "deterministic_random")
+def test_empty_tile_deck_renders_no_tiles():
     tile_deck = TileDeck(0)
 
-    assert tile_deck.tiles == []
+    assert not tile_deck.tiles
     assert tile_deck.render_row() == ""
 
 

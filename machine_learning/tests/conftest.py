@@ -107,16 +107,16 @@ def level_one_deck(game_files_cwd, deterministic_random):
 @pytest.fixture
 def tile_deck(game_files_cwd, deterministic_random):
     """Provide a deterministic tile deck containing three nobles."""
-    return TileDeck(cards=3)
+    return TileDeck(3)
 
 
 @pytest.fixture
 def board(game_files_cwd, deterministic_random):
     """Provide a deterministic four-player board with loaded game data."""
     players = [Player(name="Arnold"),
-               Player(name="Benjamin"),
-               Player(name="Catherine"),
-               Player(name="David")]
+                Player(name="Benjamin"),
+                Player(name="Catherine"),
+                Player(name="David")]
     return Board(players=players)
 
 
@@ -124,9 +124,9 @@ def board(game_files_cwd, deterministic_random):
 def game(game_files_cwd, deterministic_random):
     """Provide a game without entering its interactive play loop."""
     players = [Player(name="Arnold"),
-                   Player(name="Benjamin"),
-                   Player(name="Catherine"),
-                   Player(name="David")]
+                Player(name="Benjamin"),
+                Player(name="Catherine"),
+                Player(name="David")]
     return Game(players=players)
 
 

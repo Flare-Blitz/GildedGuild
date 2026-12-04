@@ -8,6 +8,7 @@ from machine_learning.game_files.components import Action, ActionType, Player
 from machine_learning.game_files.game import Game
 
 # pylint: disable=missing-function-docstring
+# pylint: disable=protected-access
 
 # Random Action Generation
 
@@ -25,11 +26,10 @@ def test_all_actions_return_all_45_actions(game):
     ("player_count", "gems_per_color"),
     [(2, 4), (3, 5), (4, 7)],
 )
+@pytest.mark.usefixtures("game_files_cwd", "deterministic_random")
 def test_game_initializes_board_for_supported_player_counts(
     player_count,
     gems_per_color,
-    game_files_cwd,
-    deterministic_random,
 ):
     players = [Player(name=f"Player {i + 1}") for i in range(player_count)]
 
@@ -53,10 +53,8 @@ def test_game_initializes_board_for_supported_player_counts(
     assert len(game.all_actions) == 45
 
 
-def test_game_uses_custom_target_score_for_victory(
-    game_files_cwd,
-    deterministic_random,
-):
+@pytest.mark.usefixtures("game_files_cwd", "deterministic_random")
+def test_game_uses_custom_target_score_for_victory():
     players = [Player("Player 1"), Player("Player 2")]
     game = Game(players, target_score=7)
     players[0].points = 7

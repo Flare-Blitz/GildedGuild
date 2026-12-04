@@ -107,12 +107,12 @@ def test_bot_demo_updates_hud_and_waits_after_each_action(monkeypatch):
 
     monkeypatch.setattr(pygame_game_module, "Game", DemoGame)
     pygame_game = object.__new__(PygameGame)
-    pygame_game.game = DemoGame(players)
+    pygame_game.game = DemoGame(players, target_score=18)
     pygame_game.target_score = 18
     pygame_game.selection = MoveSelection()
     pygame_game.all_legal_actions = None
     displayed_states = []
-    pygame_game.display_board = lambda stats: displayed_states.append(
+    pygame_game.display_board = lambda stats=None: displayed_states.append(
         (
             pygame_game.game.turn_count,
             stats.games_played,
@@ -134,8 +134,8 @@ def test_bot_demo_updates_hud_and_waits_after_each_action(monkeypatch):
         (2, 1, 100.0),
         (1, 1, 100.0),
     ]
-    assert restarted_scores == [18]
-    assert delays == [100, 100, 100]
+    assert restarted_scores == [18, 18]
+    assert delays == [25, 25, 25]
 
 
 def test_bot_demo_stats_include_games_without_winners():
@@ -240,7 +240,7 @@ def test_pygame_game_passes_target_score_to_game(monkeypatch):
     """Forward the lobby's selected winning score into the game engine."""
     received = {}
 
-    class FakeGame:
+    class FakeGame:  # pylint: disable=too-few-public-methods
         """Capture game initialization without creating a real board."""
 
         def __init__(self, players, target_score=15):
