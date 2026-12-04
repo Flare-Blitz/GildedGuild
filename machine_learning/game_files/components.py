@@ -318,9 +318,10 @@ class Player:
 
 class Board:
     """Represents the game board, including decks, players, tiles, and gem piles.
-    Also manages the game state, player turns, and actions."""
+    Also manages the game state, player turns, and actions.
+    Target score is usually 15, but can be changes if desired"""
 
-    def __init__(self, players: list[Player]):
+    def __init__(self, players: list[Player], score: int = 15):
         self.decks = [Deck(1), Deck(2), Deck(3)]
 
         self.player_count = len(players)
@@ -328,6 +329,7 @@ class Board:
         self.starting_player = random.randint(0, self.player_count - 1)
         self.turn_player = self.starting_player
         self.turn_count = 0
+        self.target_score = score
 
         for i, player in enumerate(self.players):
             if not player.name:
@@ -608,7 +610,7 @@ class Board:
 
     def check_victory(self):
         """
-        This function checks to see if a player has won by reaching 15 points or more.
+        This function checks to see if a player has won by reaching target_score points or more.
         It only checks at the end of each turn cycle. 
         Returns the winning player if there is one, otherwise returns None.
         """
@@ -617,7 +619,7 @@ class Board:
             self.turn_count += 1
             winner = None
             for player in self.players:
-                if player.points >= 15 and player.points > max_points:
+                if player.points >= self.target_score and player.points > max_points:
                     winner = player
                     max_points = player.points
 

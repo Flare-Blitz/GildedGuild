@@ -16,8 +16,8 @@ from machine_learning.game_files.components import(
 class Game:
     """Represents the overall game, managing the game state.
     It takes and processes user actions"""
-    def __init__(self, players: list[Player]):
-        self.board = Board(players)
+    def __init__(self, players: list[Player], target_score: int = 15):
+        self.board = Board(players, target_score)
         self.all_actions = self._generate_all_actions()
 
     def play(self):
