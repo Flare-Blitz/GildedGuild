@@ -53,6 +53,18 @@ def test_game_initializes_board_for_supported_player_counts(
     assert len(game.all_actions) == 45
 
 
+def test_game_uses_custom_target_score_for_victory(
+    game_files_cwd,
+    deterministic_random,
+):
+    players = [Player("Player 1"), Player("Player 2")]
+    game = Game(players, target_score=7)
+    players[0].points = 7
+
+    assert game.board.target_score == 7
+    assert game.board.check_victory() is players[0]
+
+
 # Game Loop
 
 def test_play_returns_winner_without_taking_another_turn(game, monkeypatch):

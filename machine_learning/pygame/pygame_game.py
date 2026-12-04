@@ -45,6 +45,254 @@ class BotDemoStats:
             return 0.0
         return 100 * self.wins[player_name] / self.games_played
 
+BOT_MODELS = {
+    "Randy": None,
+    "Timmy": "timmy_model",
+    "Johnny": "johnny_model",
+    "Spike": "spike_model",
+    "Quentin": "quentin_model",
+    "Steve": "steve_model",
+}
+
+BOT_DESCRIPTIONS = {
+    "Randy": "A basic opponent that performs random moves each turn",
+    "Timmy": "A simple opponent that tries to win, good for intermediate players.",
+    "Johnny": ("An easy-to-beat opponent that tries to setup big plays, " +
+        "often at the expense of winning."),
+    "Spike": "A tough opponent that tries to win, good for advanced players.",
+    "Quentin": "An aggressive opponent that takes risks to try to win quickly.",
+    "Steve": "A scheming opponent that enjoys playing a slow game."
+}
+
+BOT_COUNT_RANGES = {"play": (1, 3), "watch": (2, 4)}
+DEFAULT_TARGET_SCORE = 15
+MIN_TARGET_SCORE = 1
+
+def create_lobby_players(mode: str, selected_bots: list[str]) -> list[Player]:
+    """Create the human/bot players for a validated lobby selection."""
+    if mode not in BOT_COUNT_RANGES:
+        raise ValueError(f"Unknown lobby mode: {mode}")
+
+    minimum, maximum = BOT_COUNT_RANGES[mode]
+    if not minimum <= len(selected_bots) <= maximum:
+        raise ValueError(
+            f"{mode} mode requires between {minimum} and {maximum} bots."
+        )
+    if any(name not in BOT_MODELS for name in selected_bots):
+        raise ValueError("Selected bots must be names from the lobby.")
+
+    players = []
+    bot_occurrences = Counter()
+    for name in selected_bots:
+        bot_occurrences[name] += 1
+        player_name = (
+            name if bot_occurrences[name] == 1
+            else f"{name} #{bot_occurrences[name]}"
+        )
+        model_name = BOT_MODELS[name]
+        policy = (
+            QNetworkPolicy.from_file(model_name)
+            if model_name is not None
+            else None
+        )
+        players.append(Player(player_name, is_human=False, policy=policy))
+
+    if mode == "play":
+        return [Player("You", is_human=True), *players]
+    return players
+
+
+class BotLobby:
+    """Let the user choose bots and start a play or evaluation session."""
+
+    WIDTH, HEIGHT = 1200, 675
+    BOT_NAMES = tuple(BOT_MODELS)
+    ROW_RECTS = [
+        pygame.Rect(110, 178 + index * 52, 980, 44)
+        for index in range(len(BOT_NAMES))
+    ]
+    REMOVE_RECTS = [
+        pygame.Rect(950, rect.y + 7, 34, 30) for rect in ROW_RECTS
+    ]
+    ADD_RECTS = [
+        pygame.Rect(1040, rect.y + 7, 34, 30) for rect in ROW_RECTS
+    ]
+    PLAY_BUTTON = pygame.Rect(190, 555, 380, 58)
+    WATCH_BUTTON = pygame.Rect(630, 555, 380, 58)
+    TARGET_SCORE_MINUS_BUTTON = pygame.Rect(880, 88, 34, 32)
+    TARGET_SCORE_PLUS_BUTTON = pygame.Rect(970, 88, 34, 32)
+
+    def __init__(self):
+        pygame.init()
+        self.screen = pygame.display.set_mode((self.WIDTH, self.HEIGHT))
+        pygame.display.set_caption("Gilded Guild - Lobby")
+        self.clock = pygame.time.Clock()
+        self.title_font = pygame.font.Font(None, 42)
+        self.font = pygame.font.Font(None, 28)
+        self.small_font = pygame.font.Font(None, 23)
+        self.description_font = pygame.font.Font(None, 23)
+        self.selected_bots: list[str] = []
+        self.target_score = DEFAULT_TARGET_SCORE
+        self.status_message = ""
+
+    def _draw_text(self, text, font, position, color=(255, 255, 255)):
+        self.screen.blit(font.render(text, True, color), position)
+
+    def _draw_button(self, rect, label, enabled):
+        fill = (55, 120, 90) if enabled else (85, 95, 90)
+        pygame.draw.rect(self.screen, fill, rect, border_radius=8)
+        pygame.draw.rect(self.screen, (235, 235, 225), rect, 2, border_radius=8)
+        image = self.font.render(label, True, (255, 255, 255))
+        self.screen.blit(image, image.get_rect(center=rect.center))
+
+    def _draw(self):
+        self.screen.fill((35, 85, 65))
+        self._draw_text("Gilded Guild", self.title_font, (110, 35))
+        self._draw_text(
+            "Choose bots, then select how you want to play.",
+            self.font,
+            (110, 91),
+        )
+        self._draw_text("Points to win:", self.small_font, (740, 94))
+        self._draw_button(
+            self.TARGET_SCORE_MINUS_BUTTON,
+            "-",
+            enabled=self.target_score > MIN_TARGET_SCORE,
+        )
+        score_image = self.small_font.render(
+            str(self.target_score), True, (255, 255, 255)
+        )
+        self.screen.blit(
+            score_image,
+            score_image.get_rect(center=(942, 104)),
+        )
+        self._draw_button(
+            self.TARGET_SCORE_PLUS_BUTTON,
+            "+",
+            enabled=True,
+        )
+
+        self._draw_text("Bot", self.font, (130, 137))
+        self._draw_text("Description", self.font, (250, 137))
+        self._draw_text("Count", self.font, (984, 137))
+
+        total_selected = len(self.selected_bots)
+        for index, (name, rect) in enumerate(
+            zip(self.BOT_NAMES, self.ROW_RECTS)
+        ):
+            count = self.selected_bots.count(name)
+            fill = (70, 125, 90) if count else (48, 101, 72)
+            pygame.draw.rect(self.screen, fill, rect, border_radius=6)
+            pygame.draw.rect(self.screen, (220, 220, 220), rect, 1, border_radius=6)
+            self._draw_text(name, self.font, (130, rect.y + 9))
+            self._draw_text(
+                BOT_DESCRIPTIONS[name],
+                self.description_font,
+                (250, rect.y + 13),
+            )
+            self._draw_button(
+                self.REMOVE_RECTS[index], "-", enabled=count > 0
+            )
+            count_image = self.small_font.render(
+                str(count), True, (255, 255, 255)
+            )
+            self.screen.blit(
+                count_image,
+                count_image.get_rect(center=(1012, rect.centery)),
+            )
+            self._draw_button(
+                self.ADD_RECTS[index],
+                "+",
+                enabled=total_selected < 4,
+            )
+
+        self._draw_text(
+            f"Selected: {len(self.selected_bots)} / 4",
+            self.small_font,
+            (110, 505),
+        )
+        if self.status_message:
+            self._draw_text(
+                self.status_message, self.small_font, (330, 505), (255, 225, 150)
+            )
+
+        count = len(self.selected_bots)
+        play_min, play_max = BOT_COUNT_RANGES["play"]
+        watch_min, watch_max = BOT_COUNT_RANGES["watch"]
+        self._draw_button(
+            self.PLAY_BUTTON,
+            "Play against these bots",
+            play_min <= count <= play_max,
+        )
+        self._draw_button(
+            self.WATCH_BUTTON,
+            "Watch Bot Evaluation",
+            watch_min <= count <= watch_max,
+        )
+        pygame.display.flip()
+
+    def _handle_click(self, position):
+        if self.TARGET_SCORE_MINUS_BUTTON.collidepoint(position):
+            self.target_score = max(
+                MIN_TARGET_SCORE, self.target_score - 1
+            )
+            return None
+        if self.TARGET_SCORE_PLUS_BUTTON.collidepoint(position):
+            self.target_score += 1
+            return None
+
+        for index, (name, rect) in enumerate(
+            zip(self.BOT_NAMES, self.ROW_RECTS)
+        ):
+            if self.REMOVE_RECTS[index].collidepoint(position):
+                if name in self.selected_bots:
+                    self.selected_bots.remove(name)
+                    self.status_message = ""
+                return None
+            if (
+                self.ADD_RECTS[index].collidepoint(position)
+                or rect.collidepoint(position)
+            ):
+                if len(self.selected_bots) < 4:
+                    self.selected_bots.append(name)
+                    self.status_message = ""
+                else:
+                    self.status_message = "You can select up to 4 bots."
+                return None
+
+        if self.PLAY_BUTTON.collidepoint(position):
+            mode = "play"
+        elif self.WATCH_BUTTON.collidepoint(position):
+            mode = "watch"
+        else:
+            return None
+
+        minimum, maximum = BOT_COUNT_RANGES[mode]
+        if minimum <= len(self.selected_bots) <= maximum:
+            return mode, self.selected_bots.copy(), self.target_score
+        self.status_message = (
+            f"Select {minimum}-{maximum} bots to "
+            f"{'play' if mode == 'play' else 'watch the evaluation'}."
+        )
+        return None
+
+    def run(self) -> tuple[str, list[str], int] | None:
+        """Return the mode, selected bots and target score, or None on close."""
+        try:
+            while True:
+                for event in pygame.event.get():
+                    if event.type == pygame.QUIT:
+                        return None
+                    if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                        selection = self._handle_click(event.pos)
+                        if selection is not None:
+                            return selection
+
+                self._draw()
+                self.clock.tick(30)
+        finally:
+            pygame.quit()
+
 
 class PygameGame:
     """Own the Pygame interface, selections, game state, and legal-action cache."""
@@ -76,15 +324,18 @@ class PygameGame:
         "submit": pygame.Rect(980, 630, 190, 45),
     }
 
-    def __init__(self, players: list[Player]):
+    def __init__(self, players: list[Player], target_score: int = 15):
         pygame.init()
         self.screen = pygame.display.set_mode((self.WIDTH, self.HEIGHT))
         pygame.display.set_caption("Gilded Guild")
         self.clock = pygame.time.Clock()
         self.font = pygame.font.Font(None, 24)
         self.stats_font = pygame.font.Font(None, 20)
+        self.game_over_font = pygame.font.Font(None, 48)
+        self.game_over_hint_font = pygame.font.Font(None, 24)
 
-        self.game = Game(players)
+        self.target_score = target_score
+        self.game = Game(players, target_score=target_score)
         self.all_legal_actions: list[int] | None = None
         self.selection = MoveSelection()
         self.card_rects = []
@@ -539,7 +790,41 @@ class PygameGame:
         self._draw_hand()
         self._draw_gems()
         self._draw_controls()
+        if self.selection.game_over and demo_stats is None:
+            self._draw_game_over_message()
         pygame.display.flip()
+
+    def _draw_game_over_message(self):
+        """Show the final result over the board until the window is closed."""
+        shade = pygame.Surface((self.WIDTH, self.HEIGHT), pygame.SRCALPHA)
+        shade.fill((0, 0, 0, 150))
+        self.screen.blit(shade, (0, 0))
+
+        panel = pygame.Rect(300, 235, 600, 205)
+        pygame.draw.rect(self.screen, (30, 68, 51), panel, border_radius=14)
+        pygame.draw.rect(
+            self.screen, (235, 220, 160), panel, 3, border_radius=14
+        )
+
+        title = self.font.render("Game Over", True, (255, 255, 255))
+        message = self.game_over_font.render(
+            self.selection.status_message, True, (255, 225, 150)
+        )
+        hint = self.game_over_hint_font.render(
+            "Press Esc or close the window to exit.",
+            True,
+            (230, 230, 230),
+        )
+        self.screen.blit(title, title.get_rect(center=(panel.centerx, 275)))
+        self.screen.blit(
+            message, message.get_rect(center=(panel.centerx, panel.centery))
+        )
+        self.screen.blit(hint, hint.get_rect(center=(panel.centerx, 405)))
+
+    @staticmethod
+    def _winner_message(winner):
+        """Format the result for a human or bot victory."""
+        return "You win!" if winner.is_human else f"{winner.name} wins!"
 
     def _submit_move(self):
         action = self._selected_action()
@@ -552,7 +837,7 @@ class PygameGame:
         self.selection.hand_card = None
         self.selection.mode = None
         self.selection.status_message = (
-            f"{winner.name} wins!" if winner else
+            self._winner_message(winner) if winner else
             "Move submitted." if success else "Move is no longer legal."
         )
         if success:
@@ -610,7 +895,7 @@ class PygameGame:
         while not self.game.board.players[self.game.board.turn_player].is_human:
             winner, success = self.game.take_turn()
             if winner:
-                self.selection.status_message = f"{winner.name} wins!"
+                self.selection.status_message = self._winner_message(winner)
                 self.selection.game_over = True
                 return
             if not success:
@@ -623,7 +908,8 @@ class PygameGame:
         running = True
         try:
             while running:
-                self._play_opponent_turns()
+                if not self.selection.game_over:
+                    self._play_opponent_turns()
                 if (
                     not self.selection.game_over
                     and self.all_legal_actions is None
@@ -631,18 +917,17 @@ class PygameGame:
                     self.all_legal_actions = self.game.get_all_legal_actions()
                 self.display_board()
 
-                if self.selection.game_over:
-                    running = False
-                    break
-
                 for event in pygame.event.get():
                     if event.type == pygame.QUIT:
                         running = False
-                    elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                    elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+                        running = False
+                    elif (
+                        not self.selection.game_over
+                        and event.type == pygame.MOUSEBUTTONDOWN
+                        and event.button == 1
+                    ):
                         self._handle_click(event.pos)
-                        if self.selection.game_over:
-                            running = False
-                            break
 
                 self.clock.tick(30)
         finally:
@@ -692,7 +977,7 @@ class PygameGame:
         players = self.game.board.players
         for player in players:
             player.reset()
-        self.game = Game(players)
+        self.game = Game(players, target_score=self.target_score)
         self.selection = MoveSelection()
         self.all_legal_actions = None
 
@@ -709,5 +994,14 @@ def run_bot_demo():
 
 
 if __name__ == "__main__":
-    # PygameGame().run()
-    run_bot_demo()
+    lobby_selection = BotLobby().run()
+    if lobby_selection is not None:
+        mode, selected_bots, target_score = lobby_selection
+        game = PygameGame(
+            create_lobby_players(mode, selected_bots),
+            target_score=target_score,
+        )
+        if mode == "watch":
+            game.run_bot_demo()
+        else:
+            game.run()
