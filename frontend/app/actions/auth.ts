@@ -4,8 +4,18 @@ import bcrypt from "bcryptjs";
 import mysql from "mysql2/promise";
 import { SignupFormSchema, FormState } from "@/app/lib/definitions";
 import { getSession } from "@/app/lib/session";
-import type { ResultSetHeader } from "mysql2";
+import type { ResultSetHeader, RowDataPacket } from "mysql2";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+
+type UserCredential = RowDataPacket & {
+  user_id: number;
+  username: string;
+  email: string;
+  password: string;
+};
+
+type LoginActionState = { error: "invalid" } | undefined;
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
@@ -62,4 +72,40 @@ export async function signup(
   }
 
     redirect("/");
+}
+
+export async function login(
+  _previousState: LoginActionState,
+  formData: FormData
+): Promise<LoginActionState> {
+  const username = formData.get("username");
+  const password = formData.get("password");
+
+  if (
+    typeof username !== "string" ||
+    !username ||
+    typeof password !== "string" ||
+    !password
+  ) {
+    return { error: "invalid" };
+  }
+
+  const [users] = await pool.execute<UserCredential[]>(
+    "SELECT user_id, username, email, password FROM users WHERE username = ?",
+    [username]
+  );
+  const [user] = users;
+
+  if (!user || !(await bcrypt.compare(password, user.password))) {
+    return { error: "invalid" };
+  }
+
+  const session = await getSession();
+  session.id = user.user_id;
+  session.username = user.username;
+  session.email = user.email;
+  session.isLoggedIn = true;
+  await session.save();
+  revalidatePath("/");
+  redirect("/");
 }
