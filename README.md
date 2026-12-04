@@ -64,11 +64,16 @@ DB_USER=root
 DB_PASSWORD=your_mysql_password
 DB_NAME=GildedGuildDatabase
 DB_PORT=3306
+DB_SSL=false
 SESSION_SECRET=your_example_secret
 ```
 
 The two password values must match. Do not commit either `.env` or
 `frontend/.env.local`.
+
+For a cloud database that requires TLS, such as TiDB Cloud Serverless, set
+`DB_SSL=true` in the deployment environment. Leave it `false` for the local
+Docker MySQL service.
 
 #### SQL Database Initialization
 
