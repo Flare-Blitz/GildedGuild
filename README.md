@@ -14,6 +14,11 @@ connects to TiDB using deployment environment variables; database credentials
 and queries are kept server-side. Local development uses the Docker Compose
 MySQL service described below.
 
+## Play Game against Machine Bots
+
+Until the Unity game is complete, if you want to play against bots, you will have
+to do it through the PyGame application. See the Run the Pygame test client section.
+
 ## Getting Started:
 
 ### Requirements
