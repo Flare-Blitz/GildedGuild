@@ -1251,3 +1251,10 @@ TileDeck should be tested that on initialization i thas the same number of tiles
     Prompt: Add talking about using IronSession and BCrypt to the readme, under the frontend and backend.
     AI Output: Expanded the README's frontend and database architecture sections to describe Iron Session cookie contents and settings, bcrypt password hashing and verification, and the incompatibility between the SQL seed hashes and bcrypt login verification.
     My Modifications: No separate manual changes were identified.
+
+---
+
+## Audit Certification
+I certify as Team Lead that all entries above accurately represent AI usage within this project phase, all prompts have been recorded, and all code has been validated by human review and automated testing.
+
+**Team Lead Signature:** *Jackson Keeler* — **Date:** December 3rd, 2026
